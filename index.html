@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>DealKaro – Cashback & Deals</title>
+<meta name="description" content="India ka #1 Cashback Platform – Amazon, Flipkart, Myntra aur 100+ stores par cashback paayein">
+<meta name="theme-color" content="#e63946">
+<!-- PWA Manifest inline -->
+<link rel="manifest" href="data:application/json,{&quot;name&quot;:&quot;DealKaro&quot;,&quot;short_name&quot;:&quot;DealKaro&quot;,&quot;start_url&quot;:&quot;/&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;%23ffffff&quot;,&quot;theme_color&quot;:&quot;%23e63946&quot;,&quot;icons&quot;:[{&quot;src&quot;:&quot;data:image/svg+xml,...&quot;,&quot;sizes&quot;:&quot;192x192&quot;}]}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23e63946'/><text x='50%25' y='22' text-anchor='middle' font-size='18' font-weight='900' fill='white' font-family='Arial'>DK</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%23e63946'/><text x='50%25' y='130' text-anchor='middle' font-size='110' font-weight='900' fill='white' font-family='Arial'>DK</text></svg>">
+<style>
+:root{--red:#e63946;--dark-red:#c1121f;--blue:#2563eb;--green:#16a34a;--orange:#f97316;--yellow:#fbbf24;--gray:#f8f9fa;--border:#e5e7eb;--text:#1f2937;--muted:#6b7280;--white:#fff;--shadow:0 2px 8px rgba(0,0,0,.1);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:#f5f5f5;color:var(--text);overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+
+/* ANNOUNCEMENT BAR */
+.announce{background:var(--red);color:#fff;text-align:center;padding:8px;font-size:13px;font-weight:500;}
+.announce span{background:rgba(255,255,255,.2);padding:2px 8px;border-radius:10px;margin-left:6px;}
+
+/* HEADER */
+header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow);}
+.header-inner{max-width:1280px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px;}
+.burger-btn{background:none;border:none;cursor:pointer;padding:6px;display:flex;flex-direction:column;gap:4px;border-radius:6px;transition:.2s;flex-shrink:0;}
+.burger-btn:hover{background:var(--gray);}
+.burger-btn span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s;}
+.burger-btn.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.burger-btn.open span:nth-child(2){opacity:0;}
+.burger-btn.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+.logo{font-size:22px;font-weight:900;color:var(--red);display:flex;align-items:center;gap:6px;cursor:pointer;flex-shrink:0;}
+.logo-box{background:var(--red);color:#fff;padding:3px 8px;border-radius:6px;font-size:16px;}
+.search-bar{flex:1;display:flex;align-items:center;background:var(--gray);border:1px solid var(--border);border-radius:24px;padding:8px 16px;gap:8px;max-width:520px;}
+.search-bar input{background:none;border:none;outline:none;width:100%;font-size:14px;}
+.header-right{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.btn-help{background:none;border:none;cursor:pointer;font-size:14px;color:var(--text);padding:6px 10px;border-radius:6px;}
+.btn-login{border:1.5px solid var(--red);color:var(--red);background:#fff;padding:7px 16px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;}
+.btn-signup{background:var(--red);color:#fff;border:none;padding:7px 16px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;}
+
+/* NAV TABS */
+.nav-tabs{background:#fff;border-bottom:2px solid var(--border);overflow-x:auto;white-space:nowrap;}
+.nav-tabs::-webkit-scrollbar{height:0;}
+.nav-inner{max-width:1280px;margin:auto;padding:0 16px;display:flex;}
+.nav-tab{padding:12px 18px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:.2s;display:inline-block;white-space:nowrap;}
+.nav-tab:hover,.nav-tab.active{color:var(--red);border-bottom-color:var(--red);}
+
+/* ======= SIDEBAR ======= */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1999;display:none;opacity:0;transition:.3s;}
+.sidebar-overlay.show{display:block;opacity:1;}
+.sidebar{position:fixed;left:-280px;top:0;width:280px;height:100vh;background:#fff;z-index:2000;transition:.35s cubic-bezier(.4,0,.2,1);overflow-y:auto;box-shadow:4px 0 20px rgba(0,0,0,.15);}
+.sidebar.open{left:0;}
+.sidebar::-webkit-scrollbar{width:0;}
+
+/* Sidebar Header */
+.sidebar-head{background:var(--red);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;}
+.sidebar-head h3{font-size:15px;font-weight:700;letter-spacing:.3px;}
+.sidebar-close{background:none;border:none;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:0 4px;}
+
+/* Sidebar Category Items - FLAT LIST, no icons, no folders */
+.sidebar-cat-list{padding:8px 0;}
+.sidebar-cat-item{display:flex;align-items:center;justify-content:space-between;padding:11px 20px;font-size:14px;font-weight:500;color:var(--text);cursor:pointer;border-bottom:1px solid #f3f4f6;transition:.15s;position:relative;}
+.sidebar-cat-item:hover{background:#fff5f5;color:var(--red);padding-left:26px;}
+.sidebar-cat-item .cat-arrow{font-size:11px;color:var(--muted);}
+.sidebar-cat-item:hover .cat-arrow{color:var(--red);}
+
+/* Sidebar popup on hover */
+.sidebar-cat-item .s-popup{position:fixed;left:280px;width:260px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.15);padding:12px;z-index:2100;display:none;max-height:80vh;overflow-y:auto;}
+.sidebar-cat-item:hover .s-popup{display:block;}
+.s-popup h4{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.s-popup-link{display:flex;align-items:center;justify-content:space-between;padding:8px 6px;font-size:13px;color:var(--text);cursor:pointer;border-radius:6px;transition:.15s;}
+.s-popup-link:hover{background:#fff5f5;color:var(--red);}
+.s-popup-link .s-cb{font-size:11px;background:#fff0f0;color:var(--red);padding:2px 7px;border-radius:8px;font-weight:700;}
+
+.sidebar-divider{height:6px;background:#f3f4f6;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+
+/* MAIN */
+main{max-width:1280px;margin:auto;padding:16px;}
+
+/* PAGE SYSTEM */
+.page{display:none;}
+.page.active{display:block;}
+
+/* LIVE DATA BANNER */
+.live-banner{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #86efac;border-radius:10px;padding:10px 16px;margin-bottom:16px;display:flex;align-items:center;gap:8px;font-size:12px;color:#15803d;font-weight:500;}
+.live-dot{width:8px;height:8px;background:#16a34a;border-radius:50%;animation:pulse 1.5s infinite;flex-shrink:0;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+/* AD SLOTS */
+.ad-slot{background:#fff;border:2px dashed #e5e7eb;border-radius:10px;text-align:center;padding:16px;margin-bottom:16px;color:var(--muted);font-size:13px;display:none;}
+.ad-slot.active{display:block;}
+.ad-slot-content{width:100%;min-height:90px;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;}
+.ad-slot-banner{width:100%;min-height:250px;background:linear-gradient(135deg,#f97316,#ef4444);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;}
+.ad-slot-label{font-size:10px;color:var(--muted);text-align:right;margin-top:4px;}
+
+/* HERO */
+.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
+@media(max-width:700px){.hero-grid{grid-template-columns:1fr 1fr;}  .hero-grid .hero-card:last-child{display:none;}}
+.hero-card{border-radius:12px;overflow:hidden;position:relative;height:180px;cursor:pointer;display:flex;align-items:flex-end;padding:14px;}
+.hc1{background:linear-gradient(135deg,#ff6b35 0%,#f7c59f 100%);}
+.hc2{background:linear-gradient(135deg,#0077ff 0%,#00c2ff 100%);}
+.hc3{background:linear-gradient(135deg,#7c3aed 0%,#ec4899 100%);}
+.hero-info{position:relative;z-index:2;color:#fff;}
+.hero-brand{font-size:10px;font-weight:700;text-transform:uppercase;opacity:.85;letter-spacing:1px;}
+.hero-offer{font-size:20px;font-weight:900;line-height:1.1;}
+.hero-sub{font-size:11px;opacity:.85;margin:2px 0 8px;}
+.hero-badge{background:rgba(255,255,255,.25);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.4);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;display:inline-block;}
+.hero-deco{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:56px;opacity:.15;}
+
+/* SECTION */
+.section-title{font-size:18px;font-weight:800;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;}
+.view-all{font-size:13px;color:var(--red);font-weight:600;cursor:pointer;}
+
+/* CATEGORIES ROW */
+.cats-row{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;margin-bottom:24px;}
+.cats-row::-webkit-scrollbar{height:3px;}
+.cat-item{text-align:center;cursor:pointer;flex-shrink:0;}
+.cat-circle{width:68px;height:68px;border-radius:50%;background:#fff;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 5px;transition:.2s;box-shadow:var(--shadow);}
+.cat-circle:hover{border-color:var(--red);background:#fff5f5;transform:scale(1.05);}
+.cat-name{font-size:11px;font-weight:500;white-space:nowrap;}
+
+/* BRANDS GRID */
+.brands-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:24px;}
+@media(max-width:900px){.brands-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:500px){.brands-grid{grid-template-columns:repeat(2,1fr);}}
+.brand-card{background:#fff;border-radius:12px;border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:.2s;}
+.brand-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.12);transform:translateY(-2px);}
+.brand-top{font-size:10px;font-weight:700;color:var(--red);padding:5px 10px;text-align:center;background:#fff5f5;border-bottom:1px solid #ffe5e5;}
+.brand-logo{height:75px;display:flex;align-items:center;justify-content:center;padding:10px;}
+.brand-btn{background:var(--blue);color:#fff;text-align:center;padding:8px;font-size:11px;font-weight:700;cursor:pointer;}
+
+/* LOGOS */
+.logo-amazon{font-family:'Georgia',serif;font-size:16px;font-weight:700;color:#232f3e;line-height:1.1;text-align:center;}
+.logo-amazon .arr{color:#ff9900;font-size:18px;display:block;text-align:center;}
+.logo-flipkart{display:flex;align-items:center;gap:5px;}
+.logo-flipkart .fk-box{background:#2874f0;color:#f9a825;font-weight:900;font-size:15px;padding:3px 7px;border-radius:4px;}
+.logo-flipkart .fk-text{color:#2874f0;font-weight:800;font-size:14px;}
+.logo-myntra{color:#ff3f6c;font-weight:900;font-size:17px;letter-spacing:-1px;font-family:'Georgia',serif;}
+.logo-ajio{color:#e63946;font-weight:900;font-size:20px;letter-spacing:2px;}
+.logo-nykaa{display:flex;align-items:center;gap:3px;font-weight:800;font-size:15px;color:#fc2779;}
+.logo-nykaa .dot{width:7px;height:7px;background:#fc2779;border-radius:50%;}
+.logo-reliance{color:#1a56db;font-size:12px;font-weight:700;text-align:center;line-height:1.2;}
+.logo-agoda{color:#5046e4;font-weight:700;font-size:15px;}
+.logo-expedia{display:flex;align-items:center;gap:3px;color:#fbc02d;font-weight:900;font-size:13px;}
+.logo-dell{font-weight:900;font-size:18px;color:#007db8;}
+.logo-firstcry{color:#ff6f00;font-weight:800;font-size:13px;font-style:italic;}
+.logo-swiggy{color:#fc8019;font-weight:900;font-size:15px;}
+.logo-zomato{color:#e23744;font-weight:900;font-size:15px;}
+.logo-hyugalife{color:#2d6a4f;font-weight:700;font-size:12px;}
+
+/* DEALS */
+.deals-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;margin-bottom:24px;}
+.deals-scroll::-webkit-scrollbar{height:3px;}
+.deal-card{background:#fff;border-radius:12px;border:1px solid var(--border);min-width:160px;max-width:160px;overflow:hidden;cursor:pointer;transition:.2s;flex-shrink:0;}
+.deal-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1);transform:translateY(-2px);}
+.deal-img{height:130px;display:flex;align-items:center;justify-content:center;background:#f8f9fa;overflow:hidden;}
+.deal-img img{width:100%;height:100%;object-fit:contain;padding:8px;}
+.deal-img .emoji-fallback{font-size:54px;}
+.deal-info{padding:8px;}
+.deal-name{font-size:12px;font-weight:600;margin-bottom:3px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:32px;}
+.deal-price{display:flex;align-items:center;gap:4px;margin-bottom:3px;flex-wrap:wrap;}
+.deal-price .current{font-size:14px;font-weight:800;}
+.deal-price .original{font-size:11px;color:var(--muted);text-decoration:line-through;}
+.deal-price .off{font-size:10px;font-weight:700;color:var(--green);}
+.deal-cb{font-size:10px;background:#f0fdf4;color:var(--green);padding:2px 7px;border-radius:8px;font-weight:600;display:inline-block;}
+
+/* LOADING SPINNER */
+.loading-wrap{display:flex;align-items:center;justify-content:center;gap:10px;padding:30px;color:var(--muted);font-size:13px;}
+.spinner{width:24px;height:24px;border:3px solid var(--border);border-top-color:var(--red);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* FLASH */
+.flash-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.flash-badge{background:var(--red);color:#fff;padding:4px 12px;border-radius:6px;font-size:13px;font-weight:800;}
+.countdown{display:flex;gap:5px;align-items:center;}
+.cd-block{background:var(--text);color:#fff;padding:4px 8px;border-radius:5px;font-size:13px;font-weight:700;min-width:32px;text-align:center;}
+.cd-sep{font-weight:700;font-size:13px;}
+
+/* PRODUCTS (category page) */
+.product-layout{display:flex;gap:14px;}
+.filters-panel{width:220px;flex-shrink:0;background:#fff;border-radius:12px;border:1px solid var(--border);padding:14px;height:fit-content;position:sticky;top:80px;max-height:80vh;overflow-y:auto;}
+.filters-panel::-webkit-scrollbar{width:4px;}
+.filters-panel h3{font-size:14px;font-weight:800;margin-bottom:10px;}
+.filter-group{border-top:1px solid var(--border);padding:10px 0;}
+.filter-group h4{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:6px;letter-spacing:.5px;}
+.filter-search{width:100%;border:1px solid var(--border);border-radius:6px;padding:5px 9px;font-size:12px;margin-bottom:6px;outline:none;}
+.filter-item{display:flex;align-items:center;gap:5px;margin-bottom:3px;font-size:12px;cursor:pointer;}
+.filter-item input{cursor:pointer;accent-color:var(--red);}
+.show-more{color:var(--red);font-size:11px;cursor:pointer;font-weight:600;margin-top:3px;}
+.price-range{display:flex;gap:5px;align-items:center;margin-bottom:5px;}
+.price-range input{width:65px;border:1px solid var(--border);border-radius:4px;padding:4px 5px;font-size:11px;}
+.price-go{background:var(--red);color:#fff;border:none;padding:4px 9px;border-radius:4px;font-size:11px;cursor:pointer;}
+.products-grid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+.product-card{background:#fff;border-radius:12px;border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:.2s;}
+.product-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1);transform:translateY(-2px);}
+.product-img{height:155px;display:flex;align-items:center;justify-content:center;background:#f8f9fa;overflow:hidden;}
+.product-img img{width:100%;height:100%;object-fit:contain;padding:10px;}
+.product-img .emoji-fallback{font-size:64px;}
+.product-info{padding:10px;}
+.product-brand{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;}
+.product-name{font-size:12px;font-weight:600;margin:2px 0;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:30px;}
+.product-pricing{display:flex;align-items:center;gap:5px;margin:5px 0;flex-wrap:wrap;}
+.product-pricing .price{font-size:14px;font-weight:800;}
+.product-pricing .old{font-size:11px;color:var(--muted);text-decoration:line-through;}
+.product-pricing .disc{font-size:11px;color:var(--green);font-weight:700;}
+.product-cb{font-size:10px;background:#fff5f5;color:var(--red);padding:2px 7px;border-radius:8px;font-weight:600;}
+.product-buy{display:block;text-align:center;background:var(--blue);color:#fff;padding:7px;font-size:12px;font-weight:700;border-radius:6px;margin-top:7px;transition:.2s;border:none;width:100%;cursor:pointer;}
+
+/* STORES PAGE */
+.stores-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-bottom:20px;}
+.store-full-card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:14px;cursor:pointer;transition:.2s;text-align:center;}
+.store-full-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1);border-color:var(--red);}
+.store-full-logo{height:55px;display:flex;align-items:center;justify-content:center;margin-bottom:7px;}
+.store-full-cb{font-size:13px;font-weight:700;color:var(--green);margin:3px 0;}
+.store-full-offer{font-size:11px;color:var(--muted);}
+.store-full-btn{background:var(--red);color:#fff;border:none;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;margin-top:8px;width:100%;}
+
+/* COUPONS */
+.coupons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+.coupon-card{background:#fff;border-radius:12px;border:2px dashed var(--border);overflow:hidden;display:flex;}
+.coupon-left{background:var(--red);color:#fff;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:90px;}
+.coupon-discount{font-size:20px;font-weight:900;}
+.coupon-type{font-size:9px;opacity:.85;text-transform:uppercase;}
+.coupon-right{padding:12px;flex:1;}
+.coupon-store{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;}
+.coupon-title{font-size:13px;font-weight:700;margin:3px 0;}
+.coupon-desc{font-size:11px;color:var(--muted);margin-bottom:7px;}
+.coupon-code-wrap{display:flex;align-items:center;gap:7px;}
+.coupon-code{background:#f3f4f6;border:1.5px dashed var(--border);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;font-family:monospace;letter-spacing:1px;}
+.coupon-copy{background:var(--blue);color:#fff;border:none;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;}
+.coupon-copy.copied{background:var(--green);}
+
+/* TRACKER */
+.tracker-wrap{background:#fff;border-radius:12px;border:1px solid var(--border);padding:22px;max-width:800px;margin:0 auto;}
+.tracker-input{display:flex;gap:8px;margin-bottom:22px;}
+.tracker-input input{flex:1;border:1.5px solid var(--border);border-radius:8px;padding:9px 13px;font-size:13px;outline:none;}
+.tracker-input input:focus{border-color:var(--red);}
+.tracker-input button{background:var(--red);color:#fff;border:none;padding:9px 22px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;}
+.chart-wrap{height:180px;display:flex;align-items:flex-end;gap:6px;padding-bottom:6px;border-bottom:2px solid var(--border);}
+.chart-bar{flex:1;background:linear-gradient(to top,var(--red),#ff6b7a);border-radius:3px 3px 0 0;position:relative;min-width:16px;transition:.3s;cursor:pointer;}
+.chart-bar:hover{opacity:.75;}
+.chart-bar .tip{position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;padding:2px 5px;border-radius:4px;font-size:9px;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none;}
+.chart-bar:hover .tip{opacity:1;}
+
+/* COMPARE */
+.compare-table{width:100%;background:#fff;border-radius:12px;border:1px solid var(--border);overflow:hidden;margin-bottom:16px;}
+.compare-table th{background:#f8f9fa;padding:12px 14px;text-align:left;font-size:13px;font-weight:700;border-bottom:2px solid var(--border);}
+.compare-table td{padding:11px 14px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;}
+.compare-winner{background:#fff0f0;color:var(--red);font-weight:700;}
+.stars{color:#fbbf24;}
+
+/* TRAVEL */
+.travel-search{background:linear-gradient(135deg,#1e3a8a,#3b82f6);border-radius:14px;padding:28px;margin-bottom:22px;color:#fff;}
+.travel-search h2{font-size:22px;font-weight:800;margin-bottom:18px;}
+.travel-tabs{display:flex;gap:7px;margin-bottom:18px;}
+.travel-tab{background:rgba(255,255,255,.2);border:none;color:#fff;padding:7px 18px;border-radius:20px;font-size:13px;cursor:pointer;transition:.2s;}
+.travel-tab.active,.travel-tab:hover{background:#fff;color:var(--blue);font-weight:600;}
+.travel-form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+@media(max-width:700px){.travel-form{grid-template-columns:1fr 1fr;}}
+.travel-field{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:8px;padding:9px 12px;color:#fff;font-size:13px;}
+.travel-field::placeholder{color:rgba(255,255,255,.7);}
+.travel-field:focus{outline:none;border-color:#fff;}
+.travel-btn{background:var(--orange);border:none;color:#fff;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;}
+
+/* CONVERTER */
+.converter-box{background:linear-gradient(135deg,#fff5f5,#fff);border:2px solid #ffe5e5;border-radius:12px;padding:18px;margin-bottom:22px;}
+.converter-box h3{font-size:15px;font-weight:800;margin-bottom:3px;color:var(--red);}
+.converter-box p{font-size:12px;color:var(--muted);margin-bottom:12px;}
+.converter-input-wrap{display:flex;gap:7px;}
+.converter-input{flex:1;border:1.5px solid var(--border);border-radius:8px;padding:9px 13px;font-size:13px;outline:none;}
+.converter-input:focus{border-color:var(--red);}
+.converter-btn{background:var(--red);color:#fff;border:none;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.converted-url{margin-top:10px;display:none;}
+.converted-url .url-box{background:#f0fdf4;border:1px solid #bbf7d0;padding:9px 13px;border-radius:6px;font-size:12px;font-family:monospace;word-break:break-all;color:#15803d;}
+
+/* CALCULATOR */
+.calc-box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:22px;}
+.calc-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px;}
+.calc-field{flex:1;min-width:130px;}
+.calc-field label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:3px;text-transform:uppercase;}
+.calc-field input,.calc-field select{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:8px 11px;font-size:13px;outline:none;}
+.calc-btn{background:var(--green);color:#fff;border:none;padding:9px 22px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;}
+.calc-result{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px;display:none;}
+.calc-result .amount{font-size:26px;font-weight:900;color:var(--green);}
+
+/* TRENDING */
+.trending-row{display:flex;gap:7px;overflow-x:auto;margin-bottom:22px;padding-bottom:4px;}
+.trending-row::-webkit-scrollbar{height:0;}
+.trend-chip{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:5px 13px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:.2s;display:flex;align-items:center;gap:5px;}
+.trend-chip:hover{border-color:var(--red);color:var(--red);}
+.trend-num{background:var(--red);color:#fff;font-size:9px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+
+/* REVIEWS */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:22px;}
+.review-card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:14px;}
+.review-header{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.review-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0;}
+.review-name{font-weight:700;font-size:13px;}
+.review-date{font-size:10px;color:var(--muted);}
+.review-text{font-size:12px;color:#374151;line-height:1.5;}
+.review-cashback{font-size:11px;font-weight:600;color:var(--green);margin-top:7px;}
+
+/* FOOTER */
+footer{background:#1f2937;color:#9ca3af;margin-top:40px;padding:28px 16px 80px;}
+.footer-inner{max-width:1280px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+@media(max-width:700px){.footer-inner{grid-template-columns:1fr 1fr;}}
+.footer-col h4{color:#f9fafb;font-size:13px;font-weight:700;margin-bottom:10px;}
+.footer-col a{display:block;font-size:12px;margin-bottom:5px;cursor:pointer;transition:.2s;}
+.footer-col a:hover{color:#f9fafb;}
+.footer-social{display:flex;gap:8px;margin-top:10px;}
+.social-btn{background:#374151;color:#d1d5db;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:.2s;}
+.social-btn:hover{background:var(--red);color:#fff;}
+.footer-bottom{max-width:1280px;margin:20px auto 0;padding-top:14px;border-top:1px solid #374151;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;}
+
+/* BOTTOM NAV */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);z-index:999;padding:5px 0;}
+@media(max-width:768px){.bottom-nav{display:flex;}.main-content{padding-bottom:65px;}}
+.bottom-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px;color:var(--muted);transition:.2s;}
+.bottom-nav-item.active,.bottom-nav-item:hover{color:var(--red);}
+.bottom-nav-item .bn-icon{font-size:20px;}
+.bottom-nav-item .bn-label{font-size:10px;font-weight:500;}
+
+/* AUTH MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:3000;display:none;align-items:center;justify-content:center;}
+.modal-overlay.show{display:flex;}
+.modal{background:#fff;border-radius:16px;width:400px;max-width:95vw;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.modal-head{background:linear-gradient(135deg,var(--red),var(--dark-red));color:#fff;padding:22px;text-align:center;position:relative;}
+.modal-head h2{font-size:19px;font-weight:800;}
+.modal-head p{font-size:12px;opacity:.85;margin-top:3px;}
+.modal-tabs{display:flex;}
+.modal-tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:600;cursor:pointer;border-bottom:2px solid var(--border);color:var(--muted);transition:.2s;}
+.modal-tab.active{color:var(--red);border-bottom-color:var(--red);}
+.modal-body{padding:20px;}
+.form-field{margin-bottom:14px;}
+.form-field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px;}
+.form-field input{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:9px 13px;font-size:13px;outline:none;}
+.form-submit{width:100%;background:var(--red);color:#fff;border:none;padding:11px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;}
+.form-divider{text-align:center;color:var(--muted);font-size:12px;margin:12px 0;position:relative;}
+.form-divider::before,.form-divider::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:var(--border);}
+.form-divider::before{left:0;}
+.form-divider::after{right:0;}
+.btn-google{width:100%;background:#fff;border:1.5px solid var(--border);padding:9px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;}
+.modal-close-x{position:absolute;top:11px;right:14px;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;line-height:1;}
+.welcome-bonus{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:9px 13px;text-align:center;margin-bottom:14px;font-size:12px;color:var(--green);font-weight:600;}
+
+/* DASHBOARD */
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px;}
+@media(max-width:600px){.dash-grid{grid-template-columns:1fr;}}
+.dash-card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:18px;}
+.dash-card .icon{font-size:28px;margin-bottom:7px;}
+.dash-card .value{font-size:26px;font-weight:900;margin-bottom:3px;}
+.dash-card .label{font-size:12px;color:var(--muted);}
+.dash-card .trend{font-size:11px;color:var(--green);font-weight:600;}
+
+/* SORT BAR */
+.sort-bar{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.sort-label{font-size:12px;color:var(--muted);}
+.sort-btn{background:#fff;border:1.5px solid var(--border);padding:5px 12px;border-radius:20px;font-size:12px;cursor:pointer;transition:.2s;}
+.sort-btn.active,.sort-btn:hover{border-color:var(--red);color:var(--red);}
+
+/* CAT PAGE HEADER */
+.cat-page-header{background:#fff;border-radius:12px;border:1px solid var(--border);padding:14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.cat-page-icon{font-size:36px;}
+.cat-page-title{font-size:20px;font-weight:800;}
+.cat-page-count{font-size:13px;color:var(--muted);}
+
+/* TOAST */
+.toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:500;z-index:9999;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;}
+
+/* ADMIN */
+.admin-section{background:#fff;border-radius:12px;border:1px solid var(--border);padding:20px;margin-bottom:16px;}
+.admin-section h3{font-size:16px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px;}
+.admin-table th{background:#f8f9fa;padding:10px 12px;text-align:left;font-weight:700;border-bottom:2px solid var(--border);}
+.admin-table td{padding:10px 12px;border-bottom:1px solid var(--border);}
+.toggle-wrap{display:flex;align-items:center;gap:8px;}
+.toggle{width:42px;height:22px;background:#e5e7eb;border-radius:11px;cursor:pointer;position:relative;transition:.3s;}
+.toggle.on{background:var(--green);}
+.toggle::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.3s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.toggle.on::after{left:22px;}
+.ad-position-card{background:#f8f9fa;border:1.5px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;}
+.ad-position-card .ap-title{font-size:14px;font-weight:700;margin-bottom:4px;}
+.ad-position-card .ap-desc{font-size:12px;color:var(--muted);margin-bottom:10px;}
+.ad-position-card .ap-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.ap-tag{font-size:11px;background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:8px;font-weight:600;}
+.ap-tag.active-tag{background:#dcfce7;color:#15803d;}
+.ap-input{flex:1;min-width:200px;border:1.5px solid var(--border);border-radius:8px;padding:7px 11px;font-size:12px;outline:none;}
+.ap-input:focus{border-color:var(--red);}
+.ap-save{background:var(--blue);color:#fff;border:none;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;}
+.admin-stat{background:linear-gradient(135deg,var(--red),var(--dark-red));color:#fff;border-radius:10px;padding:14px;text-align:center;}
+.admin-stat .val{font-size:24px;font-weight:900;}
+.admin-stat .lbl{font-size:11px;opacity:.85;}
+
+@media(max-width:700px){
+  .header-right .btn-help{display:none;}
+  .product-layout{flex-direction:column;}
+  .filters-panel{width:100%;position:static;}
+  .compare-table{font-size:11px;}
+  .compare-table th,.compare-table td{padding:8px;}
+  .hero-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announce">🎉 New users ko <span>₹50 Welcome Bonus</span> milega – Abhi Sign Up karein!</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <button class="burger-btn" id="burgerBtn" onclick="toggleSidebar()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-box">DK</div> DealKaro
+    </div>
+    <div class="search-bar">
+      <span style="font-size:15px;color:var(--muted)">🔍</span>
+      <input type="text" placeholder="Search for any brand or product..." id="searchInput" onkeyup="handleSearch(event)">
+    </div>
+    <div class="header-right">
+      <button class="btn-help">Help</button>
+      <button class="btn-login" onclick="openAuth('login')">Login</button>
+      <button class="btn-signup" onclick="openAuth('signup')">Sign up</button>
+    </div>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <div class="nav-inner">
+    <div class="nav-tab active" id="tab-home" onclick="showPage('home')">🏠 Home</div>
+    <div class="nav-tab" id="tab-stores" onclick="showPage('stores')">🏪 All Stores</div>
+    <div class="nav-tab" id="tab-deals" onclick="showPage('deals')">🔥 Today's Deals</div>
+    <div class="nav-tab" id="tab-coupons" onclick="showPage('coupons')">🎟️ Coupons</div>
+    <div class="nav-tab" id="tab-tracker" onclick="showPage('tracker')">📈 Price Tracker</div>
+    <div class="nav-tab" id="tab-compare" onclick="showPage('compare')">⚖️ Compare</div>
+    <div class="nav-tab" id="tab-mobiles" onclick="showCatPage('mobiles')">📱 Mobiles</div>
+    <div class="nav-tab" id="tab-fashion" onclick="showPage('fashion')">👗 Fashion</div>
+    <div class="nav-tab" id="tab-electronics" onclick="showPage('electronics')">💻 Electronics</div>
+    <div class="nav-tab" id="tab-travel" onclick="showPage('travel')">✈️ Travel</div>
+  </div>
+</div>
+
+<!-- ===== SIDEBAR ===== -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <h3>Browse Categories</h3>
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+  </div>
+  <div class="sidebar-cat-list">
+
+    <!-- FLAT DIRECT ITEMS — no folder, no icon -->
+    <div class="sidebar-cat-item" onclick="showCatPage('mobiles');closeSidebar()">
+      Mobiles <span class="cat-arrow">›</span>
+    </div>
+    <div class="sidebar-cat-item" onclick="showCatPage('laptops');closeSidebar()">
+      Laptops <span class="cat-arrow">›</span>
+    </div>
+    <div class="sidebar-cat-item" onclick="showCatPage('headphones');closeSidebar()">
+      Headphones <span class="cat-arrow">›</span>
+    </div>
+    <div class="sidebar-cat-item" onclick="showCatPage('menfashion');closeSidebar()">
+      Men Fashion <span class="cat-arrow">›</span>
+    </div>
+    <div class="sidebar-cat-item" onclick="showCatPage('womenfashion');closeSidebar()">
+      Women Fashion <span class="cat-arrow">›</span>
+    </div>
+    <div class="sidebar-cat-item" onclick="showCatPage('menshoes');closeSidebar()">
+      Men Shoes <span class="cat-arrow">›</span>
+    </div>
+    <div class="sidebar-cat-item" onclick="showCatPage('womenshoes');closeSidebar()">
+      Women Shoes <span class="cat-arrow">›</span>
+    </div>
+    <div class="sidebar-cat-item" onclick="showCatPage('beauty');closeSidebar()">
+      Beauty <span class="cat-arrow">›</span>
+    </div>
+    <div class="sidebar-cat-item" onclick="showCatPage('grocery');closeSidebar()">
+      Grocery <span class="cat-arrow">›</span>
+    </div>
+    <div class="sidebar-cat-item" onclick="showCatPage('diapers');closeSidebar()">
+      Diapers <span class="cat-arrow">›</span>
+    </div>
+    <div class="sidebar-cat-item" onclick="showCatPage('baby');closeSidebar()">
+      Baby <span class="cat-arrow">›</span>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- MOST POPULAR RETAILERS — hover popup -->
+    <div class="sidebar-cat-item" style="font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding-top:14px;cursor:default;">
+      Most Popular Retailers
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative">
+      Department Stores
+      <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Department Stores</h4>
+        <div class="s-popup-link" onclick="goStore('Amazon');closeSidebar()">Amazon <span class="s-cb">8% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('Flipkart');closeSidebar()">Flipkart <span class="s-cb">7% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('Shopclues');closeSidebar()">Shopclues <span class="s-cb">5% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('BuyKaro');closeSidebar()">BuyKaro <span class="s-cb">6% CB</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative" onclick="showPage('electronics');closeSidebar()">
+      Electronics
+      <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Electronics Stores</h4>
+        <div class="s-popup-link" onclick="goStore('Croma');closeSidebar()">Croma <span class="s-cb">3% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('Samsung');closeSidebar()">Samsung <span class="s-cb">4% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('Dell');closeSidebar()">Dell <span class="s-cb">1.5% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('BoAt');closeSidebar()">BoAt <span class="s-cb">5% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('Lenovo');closeSidebar()">Lenovo <span class="s-cb">3% CB</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative" onclick="showPage('fashion');closeSidebar()">
+      Popular Fashion
+      <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Fashion Stores</h4>
+        <div class="s-popup-link" onclick="goStore('Myntra');closeSidebar()">Myntra <span class="s-cb">6% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('AJIO');closeSidebar()">AJIO <span class="s-cb">12% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('Strch');closeSidebar()">Strch <span class="s-cb">8% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('Libas');closeSidebar()">Libas <span class="s-cb">7% CB</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative">
+      Health & Beauty
+      <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Health & Beauty</h4>
+        <div class="s-popup-link" onclick="goStore('Nykaa');closeSidebar()">Nykaa <span class="s-cb">9% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('Mcaffeine');closeSidebar()">Mcaffeine <span class="s-cb">9% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('Mamaearth');closeSidebar()">MamaEarth <span class="s-cb">10% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('Foxtale');closeSidebar()">Foxtale <span class="s-cb">8% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('WoW');closeSidebar()">WoW <span class="s-cb">8% CB</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative">
+      Pharmacy
+      <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Pharmacy</h4>
+        <div class="s-popup-link" onclick="goStore('Truemeds');closeSidebar()">Truemeds <span class="s-cb">12% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('HealthKart');closeSidebar()">HealthKart <span class="s-cb">10% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('Netmeds');closeSidebar()">Netmeds <span class="s-cb">7% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('PharmEasy');closeSidebar()">PharmEasy <span class="s-cb">12% CB</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative">
+      Education
+      <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Education</h4>
+        <div class="s-popup-link" onclick="goStore('Udemy');closeSidebar()">Udemy <span class="s-cb">10% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('Edureka');closeSidebar()">Edureka <span class="s-cb">8% CB</span></div>
+        <div class="s-popup-link" onclick="goStore('British Council');closeSidebar()">British Council <span class="s-cb">5% CB</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative">
+      Banking & Cards
+      <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Banking</h4>
+        <div class="s-popup-link">Axis MyZone Credit Card <span class="s-cb">Apply</span></div>
+        <div class="s-popup-link">IDFC First Credit Card <span class="s-cb">Apply</span></div>
+        <div class="s-popup-link">Axis Flipkart Card <span class="s-cb">Apply</span></div>
+        <div class="s-popup-link">SBI Simply Click Card <span class="s-cb">Apply</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative" onclick="showPage('travel');closeSidebar()">
+      Flight Offers
+      <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Flight Offers</h4>
+        <div class="s-popup-link" onclick="goStore('Cleartrip');closeSidebar()">Cleartrip <span class="s-cb">₹500 CB</span></div>
+        <div class="s-popup-link" onclick="goStore('IndiGo');closeSidebar()">IndiGo Flights <span class="s-cb">₹300 CB</span></div>
+        <div class="s-popup-link" onclick="goStore('Yatra');closeSidebar()">Yatra <span class="s-cb">₹400 CB</span></div>
+        <div class="s-popup-link" onclick="goAffiliate('expedia');closeSidebar()">Expedia <span class="s-cb">8% CB</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- RETAILERS BY CATEGORY -->
+    <div class="sidebar-cat-item" style="font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding-top:14px;cursor:default;">
+      Retailers by Category
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative" onclick="showPage('fashion');closeSidebar()">
+      Fashion <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Fashion</h4>
+        <div class="s-popup-link" onclick="showCatPage('menfashion');closeSidebar()">Clothing & Footwear</div>
+        <div class="s-popup-link" onclick="showPage('fashion');closeSidebar()">Watches</div>
+        <div class="s-popup-link" onclick="showPage('fashion');closeSidebar()">Lingerie</div>
+        <div class="s-popup-link" onclick="showPage('fashion');closeSidebar()">Accessories & Jewellery</div>
+      </div>
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative" onclick="showPage('electronics');closeSidebar()">
+      Electronics <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Electronics</h4>
+        <div class="s-popup-link" onclick="showCatPage('mobiles');closeSidebar()">Mobile Phones</div>
+        <div class="s-popup-link" onclick="showCatPage('electronics');closeSidebar()">TVs & Appliances</div>
+        <div class="s-popup-link" onclick="showCatPage('headphones');closeSidebar()">Headphones & Speakers</div>
+        <div class="s-popup-link" onclick="showCatPage('electronics');closeSidebar()">Power Banks & Accessories</div>
+      </div>
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative" onclick="showPage('travel');closeSidebar()">
+      Travel <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Travel</h4>
+        <div class="s-popup-link" onclick="showPage('travel');closeSidebar()">Domestic Hotels</div>
+        <div class="s-popup-link" onclick="showPage('travel');closeSidebar()">Domestic Flights</div>
+        <div class="s-popup-link" onclick="showPage('travel');closeSidebar()">International Hotels</div>
+        <div class="s-popup-link" onclick="showPage('travel');closeSidebar()">International Flights</div>
+      </div>
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative">
+      Home & Kitchen <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Home & Kitchen</h4>
+        <div class="s-popup-link" onclick="showCatPage('grocery');closeSidebar()">Kitchen Appliances</div>
+        <div class="s-popup-link" onclick="showCatPage('grocery');closeSidebar()">Home Products</div>
+        <div class="s-popup-link" onclick="showCatPage('grocery');closeSidebar()">Grocery & Food</div>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- TOP DEALS -->
+    <div class="sidebar-cat-item" style="font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding-top:14px;cursor:default;">
+      Top Product Deals
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative" onclick="showPage('deals');closeSidebar()">
+      Flash Deals <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Flash Deals</h4>
+        <div class="s-popup-link" onclick="showPage('deals');closeSidebar()">Electronics Flash Deals</div>
+        <div class="s-popup-link" onclick="showPage('deals');closeSidebar()">Fashion Flash Deals</div>
+        <div class="s-popup-link" onclick="showPage('deals');closeSidebar()">Medicine Flat 40% Off</div>
+      </div>
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative" onclick="showPage('deals');closeSidebar()">
+      Amazon Top Deals <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Amazon Deals</h4>
+        <div class="s-popup-link" onclick="showCatPage('mobiles');closeSidebar()">Top Selling Mobiles</div>
+        <div class="s-popup-link" onclick="showPage('deals');closeSidebar()">Home & Kitchen Deals</div>
+        <div class="s-popup-link" onclick="showCatPage('laptops');closeSidebar()">Laptop Deals</div>
+      </div>
+    </div>
+
+    <div class="sidebar-cat-item" style="position:relative" onclick="showPage('deals');closeSidebar()">
+      Beauty & Pharmacy <span class="cat-arrow">›</span>
+      <div class="s-popup">
+        <h4>Beauty & Pharmacy</h4>
+        <div class="s-popup-link" onclick="showPage('deals');closeSidebar()">Best in Pharmacy</div>
+        <div class="s-popup-link" onclick="showCatPage('beauty');closeSidebar()">Best in Beauty</div>
+        <div class="s-popup-link" onclick="showPage('deals');closeSidebar()">Best Credit Card Deals</div>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- ALL LINKS -->
+    <div class="sidebar-cat-item" onclick="showPage('stores');closeSidebar()">All Stores <span class="cat-arrow">›</span></div>
+    <div class="sidebar-cat-item" onclick="showPage('deals');closeSidebar()">All Categories <span class="cat-arrow">›</span></div>
+    <div class="sidebar-cat-item" onclick="showPage('coupons');closeSidebar()">Coupons &amp; Promo Codes <span class="cat-arrow">›</span></div>
+    <div class="sidebar-cat-item" onclick="showPage('tracker');closeSidebar()">Price Tracker <span class="cat-arrow">›</span></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <div class="modal-head">
+      <button class="modal-close-x" onclick="closeAuth()">✕</button>
+      <h2>🎉 DealKaro</h2>
+      <p>India's #1 Cashback Platform</p>
+    </div>
+    <div class="modal-tabs">
+      <div class="modal-tab active" id="loginTab" onclick="switchTab('login')">Login</div>
+      <div class="modal-tab" id="signupTab" onclick="switchTab('signup')">Sign Up</div>
+    </div>
+    <div class="modal-body">
+      <div class="welcome-bonus" id="signupBonus" style="display:none">🎁 Sign up karein aur paayein <strong>₹50 Welcome Bonus</strong></div>
+      <div id="loginForm">
+        <div class="form-field"><label>Mobile / Email</label><input type="text" placeholder="Enter mobile or email"></div>
+        <div class="form-field"><label>Password</label><input type="password" placeholder="Enter password"></div>
+        <button class="form-submit" onclick="loginSuccess()">Login →</button>
+        <div class="form-divider">ya</div>
+        <button class="btn-google">🌐 Google se Login</button>
+      </div>
+      <div id="signupForm" style="display:none">
+        <div class="form-field"><label>Full Name</label><input type="text" placeholder="Apna naam dalein"></div>
+        <div class="form-field"><label>Mobile Number</label><input type="tel" placeholder="+91 XXXXXXXXXX"></div>
+        <div class="form-field"><label>Email</label><input type="email" placeholder="email@example.com"></div>
+        <div class="form-field"><label>Password</label><input type="password" placeholder="Create password"></div>
+        <button class="form-submit" onclick="loginSuccess()">Sign Up & Get ₹50 →</button>
+        <div class="form-divider">ya</div>
+        <button class="btn-google">🌐 Google se Sign Up</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="main-content">
+
+<!-- ========== HOME PAGE ========== -->
+<div class="page active" id="page-home">
+<main>
+
+  <!-- AD SLOT: TOP BANNER (Admin se control hoga) -->
+  <div class="ad-slot" id="ad-top-banner">
+    <div class="ad-slot-content" id="ad-top-banner-content">📢 Yahan Aapka Ad Ayega – Admin Panel se Set Karein</div>
+    <div class="ad-slot-label">Advertisement</div>
+  </div>
+
+  <!-- LINK CONVERTER -->
+  <div class="converter-box">
+    <h3>🔗 Apna Affiliate Link Banaaein</h3>
+    <p>Koi bhi Amazon ya Flipkart URL paste karein – hum aapka affiliate tag lagaa dein ge</p>
+    <div class="converter-input-wrap">
+      <input type="text" class="converter-input" id="converterInput" placeholder="https://www.amazon.in/product/dp/...">
+      <button class="converter-btn" onclick="convertLink()">Convert →</button>
+    </div>
+    <div class="converted-url" id="convertedUrl">
+      <div class="url-box" id="convertedUrlText"></div>
+    </div>
+  </div>
+
+  <!-- HERO BANNERS -->
+  <div class="hero-grid">
+    <div class="hero-card hc1" onclick="goAffiliate('amazon')">
+      <div class="hero-deco">🛒</div>
+      <div class="hero-info">
+        <div class="hero-brand">Amazon.in</div>
+        <div class="hero-offer">50-90% Off</div>
+        <div class="hero-sub">On All Categories</div>
+        <span class="hero-badge">DK Up to 8% Cashback</span>
+      </div>
+    </div>
+    <div class="hero-card hc2" onclick="goAffiliate('flipkart')">
+      <div class="hero-deco">🛍️</div>
+      <div class="hero-info">
+        <div class="hero-brand">Flipkart</div>
+        <div class="hero-offer">50-80% Off</div>
+        <div class="hero-sub">Big Saving Days</div>
+        <span class="hero-badge">DK Flat 7% Cashback</span>
+      </div>
+    </div>
+    <div class="hero-card hc3" onclick="goStore('Myntra')">
+      <div class="hero-deco">👗</div>
+      <div class="hero-info">
+        <div class="hero-brand">Myntra</div>
+        <div class="hero-offer">50-90% Off</div>
+        <div class="hero-sub">Birthday Blast Sale</div>
+        <span class="hero-badge">DK Up to 6% Cashback</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AD SLOT: MID BANNER -->
+  <div class="ad-slot" id="ad-mid-banner">
+    <div class="ad-slot-banner" id="ad-mid-banner-content">🎯 Middle Banner Ad – 728x90 – Admin se Set Karein</div>
+    <div class="ad-slot-label">Advertisement</div>
+  </div>
+
+  <!-- LIVE DATA BANNER -->
+  <div class="live-banner" id="liveBanner">
+    <div class="live-dot"></div>
+    <span id="liveStatus">Live data load ho rahi hai FakeStore API se...</span>
+  </div>
+
+  <!-- TRENDING SEARCHES -->
+  <div class="section-title">🔥 Trending Searches</div>
+  <div class="trending-row">
+    <div class="trend-chip"><div class="trend-num">1</div>Samsung S25</div>
+    <div class="trend-chip"><div class="trend-num">2</div>iPhone 16 Pro</div>
+    <div class="trend-chip"><div class="trend-num">3</div>OnePlus 13</div>
+    <div class="trend-chip"><div class="trend-num">4</div>Boat Airdopes</div>
+    <div class="trend-chip"><div class="trend-num">5</div>Dell Laptop</div>
+    <div class="trend-chip"><div class="trend-num">6</div>Myntra Kurta</div>
+    <div class="trend-chip"><div class="trend-num">7</div>Nykaa Serum</div>
+    <div class="trend-chip"><div class="trend-num">8</div>Agoda Hotel</div>
+    <div class="trend-chip"><div class="trend-num">9</div>Realme Buds</div>
+    <div class="trend-chip"><div class="trend-num">10</div>Amazon Echo</div>
+  </div>
+
+  <!-- TOP CATEGORIES -->
+  <div class="section-title">Top Categories <span class="view-all" onclick="showPage('deals')">View All →</span></div>
+  <div class="cats-row">
+    <div class="cat-item" onclick="showCatPage('popular')"><div class="cat-circle">⭐</div><div class="cat-name">Most Popular</div></div>
+    <div class="cat-item" onclick="showPage('stores')"><div class="cat-circle">💳</div><div class="cat-name">Credit Cards</div></div>
+    <div class="cat-item" onclick="showPage('fashion')"><div class="cat-circle">👗</div><div class="cat-name">Fashion</div></div>
+    <div class="cat-item" onclick="showCatPage('beauty')"><div class="cat-circle">💄</div><div class="cat-name">Beauty</div></div>
+    <div class="cat-item" onclick="showPage('electronics')"><div class="cat-circle">📱</div><div class="cat-name">Electronics</div></div>
+    <div class="cat-item" onclick="showCatPage('mobiles')"><div class="cat-circle">📲</div><div class="cat-name">Mobiles</div></div>
+    <div class="cat-item" onclick="showCatPage('grocery')"><div class="cat-circle">🛒</div><div class="cat-name">Grocery</div></div>
+    <div class="cat-item" onclick="showPage('travel')"><div class="cat-circle">✈️</div><div class="cat-name">Travel</div></div>
+    <div class="cat-item" onclick="showCatPage('laptops')"><div class="cat-circle">💻</div><div class="cat-name">Laptops</div></div>
+    <div class="cat-item" onclick="showCatPage('baby')"><div class="cat-circle">🍼</div><div class="cat-name">Baby</div></div>
+  </div>
+
+  <!-- FLASH DEALS -->
+  <div class="flash-head">
+    <div class="flash-badge">⚡ FLASH DEALS</div>
+    <div class="countdown">
+      <div class="cd-block" id="cdH">02</div><div class="cd-sep">:</div>
+      <div class="cd-block" id="cdM">45</div><div class="cd-sep">:</div>
+      <div class="cd-block" id="cdS">00</div>
+    </div>
+    <span class="view-all" onclick="showPage('deals')">View All →</span>
+  </div>
+  <!-- Live data from FakeStore API -->
+  <div id="flashDealsWrap">
+    <div class="loading-wrap"><div class="spinner"></div>Live deals load ho rahi hain...</div>
+  </div>
+
+  <!-- MOST POPULAR BRANDS -->
+  <div class="section-title">Most Popular Brands <span class="view-all" onclick="showPage('stores')">View All →</span></div>
+  <div class="brands-grid" id="brandsGrid"></div>
+
+  <!-- CASHBACK CALCULATOR -->
+  <div class="section-title">💰 Cashback Calculator</div>
+  <div class="calc-box">
+    <div class="calc-row">
+      <div class="calc-field">
+        <label>Purchase Amount (₹)</label>
+        <input type="number" id="calcAmount" placeholder="5000">
+      </div>
+      <div class="calc-field">
+        <label>Store</label>
+        <select id="calcStore">
+          <option value="8">Amazon (8%)</option>
+          <option value="7">Flipkart (7%)</option>
+          <option value="12">AJIO (12%)</option>
+          <option value="6">Myntra (6%)</option>
+          <option value="9">Nykaa (9%)</option>
+          <option value="10">Hyugalife (10%)</option>
+          <option value="5.5">Agoda (5.5%)</option>
+          <option value="8">Expedia (8%)</option>
+          <option value="3">Reliance Digital (3%)</option>
+          <option value="1.5">Dell (1.5%)</option>
+          <option value="12">PharmEasy (12%)</option>
+        </select>
+      </div>
+      <button class="calc-btn" onclick="calcCashback()">Calculate</button>
+    </div>
+    <div class="calc-result" id="calcResult">
+      Aapka Cashback: <span class="amount" id="calcAmount2"></span>
+    </div>
+  </div>
+
+  <!-- LIVE PRODUCTS FROM API -->
+  <div class="section-title">🛒 Amazon – Live Products <span class="view-all" onclick="goAffiliate('amazon')">View All →</span></div>
+  <div id="amazonLiveWrap">
+    <div class="loading-wrap"><div class="spinner"></div>Products load ho rahe hain...</div>
+  </div>
+
+  <div class="section-title">👗 Fashion – Live Products <span class="view-all" onclick="showPage('fashion')">View All →</span></div>
+  <div id="fashionLiveWrap">
+    <div class="loading-wrap"><div class="spinner"></div>Products load ho rahe hain...</div>
+  </div>
+
+  <!-- TOP SELLING MOBILES (static data) -->
+  <div class="section-title">📱 Top Selling Mobiles <span class="view-all" onclick="showCatPage('mobiles')">View All →</span></div>
+  <div class="deals-scroll" id="mobilesDeals"></div>
+
+  <!-- REVIEWS -->
+  <div class="section-title">⭐ Customer Reviews</div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-header"><div class="review-avatar">R</div><div><div class="review-name">Rahul Sharma</div><div class="review-date">March 2026</div></div><div style="margin-left:auto;color:#fbbf24">★★★★★</div></div>
+      <div class="review-text">Amazon se mobile khareeda, DealKaro ke through ₹640 cashback mila! Bilkul asli app hai.</div>
+      <div class="review-cashback">💰 ₹640 Cashback Earned</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header"><div class="review-avatar" style="background:linear-gradient(135deg,#7c3aed,#ec4899)">P</div><div><div class="review-name">Priya Verma</div><div class="review-date">February 2026</div></div><div style="margin-left:auto;color:#fbbf24">★★★★★</div></div>
+      <div class="review-text">Myntra par kurta khareedne par 6% cashback mila. Bahut acha service hai DealKaro ka!</div>
+      <div class="review-cashback">💰 ₹320 Cashback Earned</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header"><div class="review-avatar" style="background:linear-gradient(135deg,#059669,#10b981)">A</div><div><div class="review-name">Amit Patel</div><div class="review-date">January 2026</div></div><div style="margin-left:auto;color:#fbbf24">★★★★☆</div></div>
+      <div class="review-text">AJIO sale mein 12% cashback! ₹3000 ka shopping mein ₹360 wapas mila wallet mein.</div>
+      <div class="review-cashback">💰 ₹360 Cashback Earned</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header"><div class="review-avatar" style="background:linear-gradient(135deg,#f97316,#fbbf24)">S</div><div><div class="review-name">Sneha Gupta</div><div class="review-date">March 2026</div></div><div style="margin-left:auto;color:#fbbf24">★★★★★</div></div>
+      <div class="review-text">Travel booking Agoda se ki, 5.5% cashback mila. App bahut easy hai!</div>
+      <div class="review-cashback">💰 ₹550 Cashback Earned</div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="section-title">❓ How It Works</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:30px">
+    <div style="background:#fff;border-radius:12px;border:1px solid var(--border);padding:16px;text-align:center"><div style="font-size:32px;margin-bottom:8px">1️⃣</div><div style="font-weight:700;font-size:13px;margin-bottom:4px">Sign Up Free</div><div style="font-size:11px;color:var(--muted)">Free account banayein, ₹50 bonus paayein</div></div>
+    <div style="background:#fff;border-radius:12px;border:1px solid var(--border);padding:16px;text-align:center"><div style="font-size:32px;margin-bottom:8px">2️⃣</div><div style="font-weight:700;font-size:13px;margin-bottom:4px">Store Choose</div><div style="font-size:11px;color:var(--muted)">Apna pasandida store select karein</div></div>
+    <div style="background:#fff;border-radius:12px;border:1px solid var(--border);padding:16px;text-align:center"><div style="font-size:32px;margin-bottom:8px">3️⃣</div><div style="font-weight:700;font-size:13px;margin-bottom:4px">Shopping Karein</div><div style="font-size:11px;color:var(--muted)">DealKaro ke link se normal shopping karein</div></div>
+    <div style="background:#fff;border-radius:12px;border:1px solid var(--border);padding:16px;text-align:center"><div style="font-size:32px;margin-bottom:8px">4️⃣</div><div style="font-weight:700;font-size:13px;margin-bottom:4px">Cashback Milega</div><div style="font-size:11px;color:var(--muted)">24-48 ghante mein wallet mein aata hai</div></div>
+    <div style="background:#fff;border-radius:12px;border:1px solid var(--border);padding:16px;text-align:center"><div style="font-size:32px;margin-bottom:8px">5️⃣</div><div style="font-weight:700;font-size:13px;margin-bottom:4px">Withdraw Karein</div><div style="font-size:11px;color:var(--muted)">UPI, Bank ya Paytm mein transfer</div></div>
+  </div>
+</main>
+</div>
+
+<!-- ========== ALL STORES ========== -->
+<div class="page" id="page-stores">
+<main>
+  <div class="section-title">🏪 All Stores</div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px">
+    <button class="sort-btn active" onclick="filterStores('all',this)">All</button>
+    <button class="sort-btn" onclick="filterStores('fashion',this)">Fashion</button>
+    <button class="sort-btn" onclick="filterStores('electronics',this)">Electronics</button>
+    <button class="sort-btn" onclick="filterStores('travel',this)">Travel</button>
+    <button class="sort-btn" onclick="filterStores('beauty',this)">Beauty</button>
+    <button class="sort-btn" onclick="filterStores('food',this)">Food</button>
+    <button class="sort-btn" onclick="filterStores('health',this)">Health</button>
+  </div>
+  <div class="stores-grid" id="storesGrid"></div>
+</main>
+</div>
+
+<!-- ========== TODAY'S DEALS ========== -->
+<div class="page" id="page-deals">
+<main>
+  <div class="section-title">🔥 Today's Best Deals</div>
+  <div id="allDealsWrap"><div class="loading-wrap"><div class="spinner"></div>Deals load ho rahe hain...</div></div>
+  <div class="section-title" style="margin-top:16px">💊 Best in Pharmacy</div>
+  <div class="deals-scroll" id="allPharma"></div>
+  <div class="section-title" style="margin-top:16px">💄 Best in Beauty</div>
+  <div class="deals-scroll" id="allBeauty"></div>
+</main>
+</div>
+
+<!-- ========== COUPONS ========== -->
+<div class="page" id="page-coupons">
+<main>
+  <div class="section-title">🎟️ Latest Coupons & Promo Codes</div>
+  <div class="coupons-grid" id="couponsGrid"></div>
+</main>
+</div>
+
+<!-- ========== PRICE TRACKER ========== -->
+<div class="page" id="page-tracker">
+<main>
+  <div class="section-title">📈 Price Tracker</div>
+  <div class="tracker-wrap">
+    <div class="tracker-input">
+      <input type="text" id="trackerUrl" placeholder="Amazon ya Flipkart product URL paste karein...">
+      <button onclick="trackPrice()">Track</button>
+    </div>
+    <div id="trackerResult" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+        <div><strong id="trackedName"></strong><div style="font-size:12px;color:var(--muted)">30 din ka price history</div></div>
+        <div style="text-align:right"><div style="font-size:22px;font-weight:900" id="trackedPrice"></div><div style="font-size:11px;color:var(--green)" id="trackedLow"></div></div>
+      </div>
+      <div class="chart-wrap" id="priceChart"></div>
+      <div style="display:flex;gap:6px;padding-top:5px;flex-wrap:wrap" id="chartLabels"></div>
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px;margin-top:14px;display:flex;align-items:center;gap:9px;font-size:13px">
+        📧 <strong>Price Alert Set!</strong> — Jab price <span id="targetPrice"></span> se neeche aayega notify milega
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- ========== COMPARE ========== -->
+<div class="page" id="page-compare">
+<main>
+  <div class="section-title">⚖️ Product Comparison – Best Laptops Under ₹50K</div>
+  <div style="overflow-x:auto">
+  <table class="compare-table">
+    <thead><tr><th>Feature</th><th>Dell Inspiron 15</th><th>HP Pavilion 15</th><th>Lenovo IdeaPad</th><th>ASUS VivoBook</th></tr></thead>
+    <tbody>
+      <tr><td>Price</td><td class="compare-winner">₹42,990</td><td>₹44,990</td><td>₹43,490</td><td>₹45,990</td></tr>
+      <tr><td>Processor</td><td>Intel i5-1335U</td><td>Intel i5-1235U</td><td class="compare-winner">Ryzen 5 7430U</td><td>Intel i5-1335U</td></tr>
+      <tr><td>RAM</td><td>8GB DDR4</td><td>8GB DDR4</td><td class="compare-winner">16GB DDR4</td><td>8GB DDR4</td></tr>
+      <tr><td>Storage</td><td>512GB SSD</td><td>512GB SSD</td><td>512GB SSD</td><td class="compare-winner">512GB SSD</td></tr>
+      <tr><td>Battery</td><td>54Wh</td><td>41Wh</td><td class="compare-winner">57Wh</td><td>50Wh</td></tr>
+      <tr><td>Cashback</td><td class="compare-winner">1.5% DK CB</td><td>1.5% DK CB</td><td>1.5% DK CB</td><td>1.5% DK CB</td></tr>
+      <tr><td>Rating</td><td><span class="stars">★★★★</span> 4.2</td><td><span class="stars">★★★★</span> 4.0</td><td class="compare-winner"><span class="stars">★★★★★</span> 4.4</td><td><span class="stars">★★★★</span> 4.1</td></tr>
+      <tr><td>Action</td>
+        <td><button class="product-buy" onclick="goAffiliate('amazon')">Buy on Amazon</button></td>
+        <td><button class="product-buy" onclick="goAffiliate('flipkart')">Buy on Flipkart</button></td>
+        <td><button class="product-buy" onclick="goAffiliate('flipkart')">Buy on Flipkart</button></td>
+        <td><button class="product-buy" onclick="goAffiliate('amazon')">Buy on Amazon</button></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</main>
+</div>
+
+<!-- ========== TRAVEL ========== -->
+<div class="page" id="page-travel">
+<main>
+  <div class="travel-search">
+    <h2>✈️ Travel Deals & Cashback</h2>
+    <div class="travel-tabs">
+      <button class="travel-tab active" onclick="switchTravelTab(this,'flights')">✈️ Flights</button>
+      <button class="travel-tab" onclick="switchTravelTab(this,'hotels')">🏨 Hotels</button>
+      <button class="travel-tab" onclick="switchTravelTab(this,'holiday')">🌴 Holiday</button>
+    </div>
+    <div id="travelFlights">
+      <div class="travel-form">
+        <input type="text" class="travel-field" placeholder="From (Delhi, DEL)">
+        <input type="text" class="travel-field" placeholder="To (Mumbai, BOM)">
+        <input type="date" class="travel-field">
+        <button class="travel-btn" onclick="goAffiliate('makemytrip')">Search Flights 🔍</button>
+      </div>
+    </div>
+    <div id="travelHotels" style="display:none">
+      <div class="travel-form">
+        <input type="text" class="travel-field" placeholder="City or Hotel">
+        <input type="date" class="travel-field">
+        <input type="date" class="travel-field">
+        <button class="travel-btn" onclick="goAffiliate('agoda')">Search Hotels 🔍</button>
+      </div>
+    </div>
+    <div id="travelHoliday" style="display:none">
+      <div class="travel-form">
+        <input type="text" class="travel-field" placeholder="Destination">
+        <input type="number" class="travel-field" placeholder="Nights">
+        <input type="number" class="travel-field" placeholder="Travelers">
+        <button class="travel-btn" onclick="goAffiliate('makemytrip')">Search Packages 🔍</button>
+      </div>
+    </div>
+  </div>
+  <div class="section-title">Top Travel Stores</div>
+  <div class="stores-grid" id="travelStores"></div>
+</main>
+</div>
+
+<!-- ========== FASHION ========== -->
+<div class="page" id="page-fashion">
+<main>
+  <div class="section-title">👗 Fashion – Live Products <span class="view-all" onclick="goAffiliate('flipkart')">View All →</span></div>
+  <div id="fashionPageWrap"><div class="loading-wrap"><div class="spinner"></div>Fashion products load ho rahe hain...</div></div>
+  <div class="section-title" style="margin-top:16px">Top Fashion Brands</div>
+  <div class="stores-grid" id="fashionStores"></div>
+</main>
+</div>
+
+<!-- ========== ELECTRONICS ========== -->
+<div class="page" id="page-electronics">
+<main>
+  <div class="section-title">💻 Electronics Deals <span class="view-all" onclick="goAffiliate('amazon')">View All →</span></div>
+  <div id="electronicsPageWrap"><div class="loading-wrap"><div class="spinner"></div>Electronics load ho rahe hain...</div></div>
+  <div class="section-title" style="margin-top:16px">Top Electronics Brands</div>
+  <div class="stores-grid" id="electronicsStores"></div>
+</main>
+</div>
+
+<!-- ========== CATEGORY PRODUCT PAGE ========== -->
+<div class="page" id="page-category">
+<main>
+  <div class="cat-page-header">
+    <div class="cat-page-icon" id="catIcon">📱</div>
+    <div>
+      <div class="cat-page-title" id="catTitle">Mobiles</div>
+      <div class="cat-page-count" id="catCount">383 products</div>
+    </div>
+  </div>
+  <div class="sort-bar">
+    <span class="sort-label">Sort by:</span>
+    <button class="sort-btn active" onclick="setSortBtn(this)">Popularity</button>
+    <button class="sort-btn" onclick="setSortBtn(this)">Price: Low to High</button>
+    <button class="sort-btn" onclick="setSortBtn(this)">Price: High to Low</button>
+    <button class="sort-btn" onclick="setSortBtn(this)">Discount</button>
+    <button class="sort-btn" onclick="setSortBtn(this)">Rating</button>
+  </div>
+  <div class="product-layout">
+    <div class="filters-panel" id="filtersPanel"></div>
+    <div class="products-grid" id="categoryProducts"></div>
+  </div>
+</main>
+</div>
+
+<!-- ========== DASHBOARD ========== -->
+<div class="page" id="page-dashboard">
+<main>
+  <div class="section-title">👤 My Account</div>
+  <div class="dash-grid">
+    <div class="dash-card"><div class="icon">💰</div><div class="value" style="color:var(--green)">₹1,240</div><div class="label">Total Cashback</div><div class="trend">↑ ₹320 this month</div></div>
+    <div class="dash-card"><div class="icon">🛒</div><div class="value">17</div><div class="label">Total Orders</div><div class="trend">↑ 3 this month</div></div>
+    <div class="dash-card"><div class="icon">👥</div><div class="value">5</div><div class="label">Referrals</div><div class="trend">Code: RAHUL100</div></div>
+  </div>
+  <div style="background:#fff;border-radius:12px;border:1px solid var(--border);padding:18px;margin-bottom:16px">
+    <h3 style="font-size:15px;font-weight:800;margin-bottom:14px">Recent Orders</h3>
+    <table style="width:100%;font-size:13px;border-collapse:collapse">
+      <thead><tr style="border-bottom:2px solid var(--border)"><th style="padding:8px;text-align:left">Store</th><th style="text-align:left">Amount</th><th style="text-align:left">Cashback</th><th style="text-align:left">Status</th></tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px">Amazon</td><td>₹8,000</td><td style="color:var(--green)">₹640</td><td><span style="background:#f0fdf4;color:var(--green);padding:2px 8px;border-radius:8px;font-size:11px;font-weight:600">Confirmed</span></td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px">Myntra</td><td>₹3,200</td><td style="color:var(--green)">₹192</td><td><span style="background:#fef9c3;color:#854d0e;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:600">Pending</span></td></tr>
+        <tr><td style="padding:8px">AJIO</td><td>₹2,800</td><td style="color:var(--green)">₹336</td><td><span style="background:#f0fdf4;color:var(--green);padding:2px 8px;border-radius:8px;font-size:11px;font-weight:600">Paid</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <button style="background:var(--red);color:#fff;border:none;padding:10px 22px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer" onclick="showToast('💸 Withdrawal request bhej di!')">💸 Withdraw Cashback</button>
+</main>
+</div>
+
+
+<!-- ========== ADMIN PAGE ========== -->
+<div class="page" id="page-admin">
+<main>
+
+  <!-- LOGIN GATE -->
+  <div id="adminLoginGate" style="max-width:420px;margin:40px auto;background:#fff;border-radius:16px;border:1px solid var(--border);padding:32px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.12)">
+    <div style="font-size:52px;margin-bottom:14px">🔐</div>
+    <h2 style="font-size:22px;font-weight:900;margin-bottom:6px">Admin Panel</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:24px">Sirf admin access ke liye — password dalein</p>
+    <div id="adminLoginError" style="display:none;background:#fff5f5;border:1px solid #fca5a5;border-radius:8px;padding:10px;margin-bottom:14px;font-size:13px;color:var(--red);font-weight:600">❌ Galat password! Dobara try karein.</div>
+    <div style="text-align:left;margin-bottom:14px">
+      <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px">ADMIN PASSWORD</label>
+      <input type="password" id="adminPassInput" placeholder="Password enter karein..." style="width:100%;border:2px solid var(--border);border-radius:10px;padding:12px 16px;font-size:15px;outline:none;letter-spacing:2px;transition:.2s" onfocus="this.style.borderColor='var(--red)'" onblur="this.style.borderColor='var(--border)'" onkeyup="if(event.key==='Enter')verifyAdminPass()">
+    </div>
+    <button onclick="verifyAdminPass()" style="width:100%;background:var(--red);color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:16px">🔓 Unlock Admin Panel →</button>
+    <div style="font-size:11px;color:var(--muted);background:#f8f9fa;border-radius:8px;padding:10px;line-height:1.6">
+      💡 Default password: <strong style="color:var(--text)">admin123</strong><br>
+      Admin panel mein password change kar sakte hain<br>
+      Password browser mein securely save hota hai
+    </div>
+  </div>
+
+  <!-- ADMIN CONTENT — hidden until password verified -->
+  <div id="adminContent" style="display:none">
+
+  <!-- HEADER -->
+  <div style="background:linear-gradient(135deg,#1f2937,#374151);color:#fff;border-radius:14px;padding:20px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="font-size:36px">⚙️</div>
+      <div><div style="font-size:20px;font-weight:800">Admin Panel</div><div style="font-size:13px;opacity:.75">DealKaro ka poora control yahan hai</div></div>
+    </div>
+    <button onclick="adminLogout()" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 18px;border-radius:8px;font-size:13px;cursor:pointer">🚪 Logout</button>
+  </div>
+
+  <!-- STATS -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:18px">
+    <div class="admin-stat"><div class="val">₹12,430</div><div class="lbl">Total Revenue</div></div>
+    <div class="admin-stat" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6)"><div class="val">1,248</div><div class="lbl">Total Users</div></div>
+    <div class="admin-stat" style="background:linear-gradient(135deg,#15803d,#16a34a)"><div class="val">342</div><div class="lbl">Orders This Month</div></div>
+    <div class="admin-stat" style="background:linear-gradient(135deg,#c2410c,#f97316)"><div class="val">₹4,280</div><div class="lbl">Pending Payouts</div></div>
+  </div>
+
+  <!-- CHANGE PASSWORD SECTION -->
+  <div class="admin-section">
+    <h3>🔑 Password Change Karein</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;align-items:end">
+      <div>
+        <label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px">PURANA PASSWORD</label>
+        <input type="password" id="oldPass" placeholder="Current password" style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;outline:none">
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px">NAYA PASSWORD</label>
+        <input type="password" id="newPass" placeholder="New password (min 6 chars)" style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;outline:none">
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px">CONFIRM PASSWORD</label>
+        <input type="password" id="confirmPass" placeholder="Confirm new password" style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;outline:none">
+      </div>
+      <button onclick="changeAdminPass()" style="background:var(--green);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;height:40px">💾 Update Password</button>
+    </div>
+    <div id="passChangeMsg" style="margin-top:10px;font-size:13px;display:none"></div>
+  </div>
+
+  <!-- ADS MANAGEMENT -->
+  <div class="admin-section">
+    <h3>📢 Ads Management — App/Web pe Ads Control</h3>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:16px;background:#fff5f5;border:1px solid #ffe5e5;padding:12px;border-radius:8px">
+      ⚠️ <strong>Note:</strong> Toggle ON karein → Ad text/URL paste karein → Save dabayein → Foran live ho jayega website/app mein.
+    </div>
+    <div class="ad-position-card">
+      <div class="ap-title">📍 Position 1: Top Banner (Home Page) — Sabse Zyada Views</div>
+      <div class="ap-desc">Home page ke bilkul upar. <strong>728×90 (desktop) ya 320×50 (mobile).</strong> Har user ko dikhta hai.</div>
+      <div class="ap-row">
+        <span class="ap-tag" id="tag-ad1">OFF</span>
+        <div class="toggle" id="toggle-ad1" onclick="toggleAd('ad-top-banner','ad1',this)"></div>
+        <input class="ap-input" id="input-ad1" placeholder="Ad text ya image URL dalein">
+        <button class="ap-save" onclick="saveAd('ad-top-banner','ad-top-banner-content','input-ad1','tag-ad1')">💾 Save</button>
+      </div>
+    </div>
+    <div class="ad-position-card">
+      <div class="ap-title">📍 Position 2: Mid Banner (Hero ke Neeche) — High Engagement</div>
+      <div class="ap-desc">Home page pe hero banners ke baad. <strong>Full-width banner, 250px height.</strong></div>
+      <div class="ap-row">
+        <span class="ap-tag" id="tag-ad2">OFF</span>
+        <div class="toggle" id="toggle-ad2" onclick="toggleAd('ad-mid-banner','ad2',this)"></div>
+        <input class="ap-input" id="input-ad2" placeholder="Ad text ya image URL dalein">
+        <button class="ap-save" onclick="saveAd('ad-mid-banner','ad-mid-banner-content','input-ad2','tag-ad2')">💾 Save</button>
+      </div>
+    </div>
+    <div class="ad-position-card">
+      <div class="ap-title">📍 Position 3: Google AdSense — Automatic Google Ads (Recommended)</div>
+      <div class="ap-desc"><strong>Google AdSense script paste karein</strong> — Google khud best ads dikhayega. Passive income milti hai.</div>
+      <div class="ap-row">
+        <span class="ap-tag" id="tag-ad3">OFF</span>
+        <div class="toggle" id="toggle-ad3" onclick="this.classList.toggle('on');document.getElementById('tag-ad3').textContent=this.classList.contains('on')?'ON':'OFF'"></div>
+        <input class="ap-input" id="input-ad3" placeholder="&lt;script async src='https://pagead2.googlesyndication.com...'&gt;">
+        <button class="ap-save" onclick="showToast('✅ AdSense code save! Deploy ke baad active hoga.')">💾 Save</button>
+      </div>
+    </div>
+    <div class="ad-position-card">
+      <div class="ap-title">📍 Position 4: Mobile Bottom Banner — Mobile Users ke Liye</div>
+      <div class="ap-desc">Mobile app mein bottom nav ke upar. <strong>320×50 size.</strong> Mobile users high conversion dete hain.</div>
+      <div class="ap-row">
+        <span class="ap-tag" id="tag-ad4">OFF</span>
+        <div class="toggle" id="toggle-ad4" onclick="this.classList.toggle('on');document.getElementById('tag-ad4').textContent=this.classList.contains('on')?'ON':'OFF'"></div>
+        <input class="ap-input" id="input-ad4" placeholder="AdMob Unit ID ya image URL">
+        <button class="ap-save" onclick="showToast('✅ Mobile ad save ho gaya!')">💾 Save</button>
+      </div>
+    </div>
+    <div class="ad-position-card">
+      <div class="ap-title">📍 Position 5: Category Page Side Ad — Shopping Intent Users</div>
+      <div class="ap-desc">Mobiles/Laptops category pages mein filters ke neeche. <strong>300×250 rectangle.</strong> Buying intent users = high CTR.</div>
+      <div class="ap-row">
+        <span class="ap-tag" id="tag-ad5">OFF</span>
+        <div class="toggle" id="toggle-ad5" onclick="this.classList.toggle('on');document.getElementById('tag-ad5').textContent=this.classList.contains('on')?'ON':'OFF'"></div>
+        <input class="ap-input" id="input-ad5" placeholder="Category page ad URL">
+        <button class="ap-save" onclick="showToast('✅ Category ad save ho gaya!')">💾 Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- API STATUS -->
+  <div class="admin-section">
+    <h3>🌐 API Status — Live Data Sources</h3>
+    <table class="admin-table" id="apiStatusTable">
+      <thead><tr><th>API</th><th>Source</th><th>Status</th><th>Kya milta hai</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>FakeStore API</strong></td>
+          <td><a href="https://fakestoreapi.com" target="_blank" style="color:var(--blue);font-size:11px">fakestoreapi.com</a></td>
+          <td><span id="api-status-fake" style="background:#dcfce7;color:#15803d;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700">Checking...</span></td>
+          <td style="font-size:11px">Products, images, prices (USD→INR auto)</td>
+          <td><button class="ap-save" onclick="testApi('fake')">Test</button></td>
+        </tr>
+        <tr>
+          <td><strong>DummyJSON</strong></td>
+          <td><a href="https://dummyjson.com/products" target="_blank" style="color:var(--blue);font-size:11px">dummyjson.com</a></td>
+          <td><span id="api-status-dummy" style="background:#fef9c3;color:#854d0e;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700">Checking...</span></td>
+          <td style="font-size:11px">100+ products, categories, stock, ratings</td>
+          <td><button class="ap-save" onclick="testApi('dummy')">Test</button></td>
+        </tr>
+        <tr>
+          <td><strong>Unsplash Images</strong></td>
+          <td><a href="https://unsplash.com/developers" target="_blank" style="color:var(--blue);font-size:11px">unsplash.com/developers</a></td>
+          <td><span id="api-status-unsplash" style="background:#fef9c3;color:#854d0e;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700">Key Needed</span></td>
+          <td style="font-size:11px">Real HD product/banner images (50 req/hr free)</td>
+          <td><input id="unsplash-key" placeholder="Access Key" style="border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:11px;width:140px"><button class="ap-save" onclick="saveUnsplashKey()">Save Key</button></td>
+        </tr>
+        <tr>
+          <td><strong>Amazon PA-API</strong></td>
+          <td><a href="https://webservices.amazon.com/paapi5/documentation/" target="_blank" style="color:var(--blue);font-size:11px">amazon PAAPI5</a></td>
+          <td><span style="background:#fee2e2;color:#dc2626;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700">Backend Only</span></td>
+          <td style="font-size:11px">Real Amazon products, prices, images — needs server</td>
+          <td><span style="font-size:10px;color:var(--muted)">Firebase deploy ke baad</span></td>
+        </tr>
+        <tr>
+          <td><strong>eBay Browse API</strong></td>
+          <td><a href="https://developer.ebay.com/" target="_blank" style="color:var(--blue);font-size:11px">developer.ebay.com</a></td>
+          <td><span style="background:#fee2e2;color:#dc2626;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700">CORS Issue</span></td>
+          <td style="font-size:11px">eBay listings, prices — browser se direct nahi chalta</td>
+          <td><span style="font-size:10px;color:var(--muted)">Backend proxy chahiye</span></td>
+        </tr>
+        <tr>
+          <td><strong>RapidAPI</strong></td>
+          <td><a href="https://rapidapi.com/" target="_blank" style="color:var(--blue);font-size:11px">rapidapi.com</a></td>
+          <td><span style="background:#fef9c3;color:#854d0e;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700">Key Needed</span></td>
+          <td style="font-size:11px">100+ APIs — Amazon, Flipkart scraping, deals</td>
+          <td><input id="rapidapi-key" placeholder="RapidAPI Key" style="border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:11px;width:140px"><button class="ap-save" onclick="saveRapidKey()">Save Key</button></td>
+        </tr>
+        <tr>
+          <td><strong>Rakuten Affiliate</strong></td>
+          <td><a href="https://rakutenadvertising.com/" target="_blank" style="color:var(--blue);font-size:11px">rakutenadvertising.com</a></td>
+          <td><span style="background:#fef9c3;color:#854d0e;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700">Approval Needed</span></td>
+          <td style="font-size:11px">Affiliate links, cashback tracking, commission</td>
+          <td><a href="https://rakutenadvertising.com/" target="_blank"><button class="ap-save">Apply</button></a></td>
+        </tr>
+        <tr>
+          <td><strong>Best Buy API</strong></td>
+          <td><a href="https://developer.bestbuy.com/" target="_blank" style="color:var(--blue);font-size:11px">developer.bestbuy.com</a></td>
+          <td><span id="api-status-bestbuy" style="background:#fef9c3;color:#854d0e;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700">Key Needed</span></td>
+          <td style="font-size:11px">US electronics products (international use)</td>
+          <td><input id="bestbuy-key" placeholder="API Key" style="border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:11px;width:140px"><button class="ap-save" onclick="saveBestBuyKey()">Save Key</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FEATURE TOGGLES -->
+  <div class="admin-section">
+    <h3>🔧 Feature Toggles</h3>
+    <table class="admin-table">
+      <thead><tr><th>Feature</th><th>Description</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Live API Data</strong></td><td>FakeStore + DummyJSON se real products</td><td><div class="toggle-wrap"><div class="toggle on" onclick="this.classList.toggle('on')"></div></div></td></tr>
+        <tr><td><strong>Cashback Calculator</strong></td><td>Home page calculator</td><td><div class="toggle-wrap"><div class="toggle on" onclick="this.classList.toggle('on')"></div></div></td></tr>
+        <tr><td><strong>Price Tracker</strong></td><td>Price tracker feature</td><td><div class="toggle-wrap"><div class="toggle on" onclick="this.classList.toggle('on')"></div></div></td></tr>
+        <tr><td><strong>Flash Deals Countdown</strong></td><td>Timer dikhana/chupana</td><td><div class="toggle-wrap"><div class="toggle on" onclick="this.classList.toggle('on')"></div></div></td></tr>
+        <tr><td><strong>User Reviews</strong></td><td>Home page reviews</td><td><div class="toggle-wrap"><div class="toggle on" onclick="this.classList.toggle('on')"></div></div></td></tr>
+        <tr><td><strong>Travel Section</strong></td><td>Travel deals page</td><td><div class="toggle-wrap"><div class="toggle on" onclick="this.classList.toggle('on')"></div></div></td></tr>
+        <tr><td><strong>Welcome Bonus ₹50</strong></td><td>New users ko bonus</td><td><div class="toggle-wrap"><div class="toggle on" onclick="this.classList.toggle('on')"></div></div></td></tr>
+        <tr><td><strong>DummyJSON Products</strong></td><td>Category pages mein DummyJSON data</td><td><div class="toggle-wrap"><div class="toggle on" onclick="this.classList.toggle('on')"></div></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- COMMISSION RATES -->
+  <div class="admin-section">
+    <h3>💰 Cashback Commission Rates</h3>
+    <table class="admin-table">
+      <thead><tr><th>Store</th><th>Current Rate</th><th>New Rate</th><th>Action</th></tr></thead>
+      <tbody id="commissionBody"></tbody>
+    </table>
+  </div>
+
+  <!-- USERS -->
+  <div class="admin-section">
+    <h3>👥 Recent Users</h3>
+    <table class="admin-table">
+      <thead><tr><th>Name</th><th>Cashback</th><th>Orders</th><th>Joined</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Rahul Sharma</td><td style="color:var(--green)">₹1,240</td><td>17</td><td>Jan 2026</td><td><button style="background:var(--red);color:#fff;border:none;padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer" onclick="showToast('User blocked!')">Block</button></td></tr>
+        <tr><td>Priya Verma</td><td style="color:var(--green)">₹680</td><td>9</td><td>Feb 2026</td><td><button style="background:var(--red);color:#fff;border:none;padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer" onclick="showToast('User blocked!')">Block</button></td></tr>
+        <tr><td>Amit Patel</td><td style="color:var(--green)">₹420</td><td>6</td><td>Feb 2026</td><td><button style="background:var(--red);color:#fff;border:none;padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer" onclick="showToast('User blocked!')">Block</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  </div><!-- adminContent -->
+</main>
+</div>
+
+</div><!-- main-content -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>🛒 DealKaro</h4>
+      <p style="font-size:11px;margin-bottom:10px">India ka #1 cashback platform. Har kharidaari par paisa wapas paayein.</p>
+      <div class="footer-social">
+        <div class="social-btn">📘</div>
+        <div class="social-btn">📸</div>
+        <div class="social-btn">🐦</div>
+        <div class="social-btn">▶️</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Top Stores</h4>
+      <a onclick="goAffiliate('amazon')">Amazon</a>
+      <a onclick="goAffiliate('flipkart')">Flipkart</a>
+      <a onclick="goStore('Myntra')">Myntra</a>
+      <a onclick="goStore('AJIO')">AJIO</a>
+      <a onclick="goStore('Nykaa')">Nykaa</a>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a onclick="showPage('deals')">Today's Deals</a>
+      <a onclick="showPage('coupons')">Coupons</a>
+      <a onclick="showPage('tracker')">Price Tracker</a>
+      <a onclick="showPage('compare')">Compare</a>
+      <a onclick="showPage('travel')">Travel</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a>How It Works</a>
+      <a>Cashback FAQ</a>
+      <a onclick="showPage('admin')" style="color:var(--muted)">Admin Panel 🔒</a>
+      <a>Privacy Policy</a>
+      <a>Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 DealKaro. All rights reserved.</div>
+    <div>Amazon: hi0786gma · Flipkart: hi0786gma</div>
+  </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="bottom-nav-item active" onclick="showPage('home');setActiveNav(this)"><div class="bn-icon">🏠</div><div class="bn-label">Home</div></div>
+  <div class="bottom-nav-item" onclick="showPage('stores');setActiveNav(this)"><div class="bn-icon">🔍</div><div class="bn-label">Stores</div></div>
+  <div class="bottom-nav-item" onclick="showPage('deals');setActiveNav(this)"><div class="bn-icon">🔥</div><div class="bn-label">Deals</div></div>
+  <div class="bottom-nav-item" onclick="showPage('coupons');setActiveNav(this)"><div class="bn-icon">🎟️</div><div class="bn-label">Coupons</div></div>
+  <div class="bottom-nav-item" onclick="showPage('dashboard');setActiveNav(this)"><div class="bn-icon">👤</div><div class="bn-label">Account</div></div>
+</div>
+<script>
+// ============================================================
+// CONSTANTS
+// ============================================================
+const AFFILIATE_TAG = 'hi0786gma';
+const AMAZON_HOME = 'https://amzn.to/4ufYwUA';
+const FLIPKART_HOME = 'https://fkrt.it/h5A7HouuuN';
+
+// ============================================================
+// ADMIN PASSWORD SYSTEM
+// Password localStorage mein save hota hai — browser yaad rakhta hai
+// Default: admin123
+// SHA-256 hash used for security
+// ============================================================
+const DEFAULT_PASS_HASH = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'; // admin123
+
+let adminUnlocked = false;
+
+async function sha256(str) {
+  const enc = new TextEncoder().encode(str);
+  const buf = await crypto.subtle.digest('SHA-256', enc);
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+function getStoredPassHash() {
+  // localStorage mein save karo — browser close hone ke baad bhi yaad rahega
+  return localStorage.getItem('dk_admin_pass') || DEFAULT_PASS_HASH;
+}
+
+async function verifyAdminPass() {
+  const input = document.getElementById('adminPassInput');
+  const pass = input.value.trim();
+  if(!pass) { showToast('❌ Password dalein'); return; }
+  const hashed = await sha256(pass);
+  const stored = getStoredPassHash();
+  if(hashed === stored) {
+    adminUnlocked = true;
+    // Session mein yaad rakhna (tab close hone tak)
+    sessionStorage.setItem('dk_admin_session', '1');
+    document.getElementById('adminLoginGate').style.display = 'none';
+    document.getElementById('adminContent').style.display = 'block';
+    initAdminCommission();
+    checkAllApis();
+    showToast('✅ Admin panel unlock ho gaya!');
+  } else {
+    document.getElementById('adminLoginError').style.display = 'block';
+    input.value = '';
+    input.focus();
+    setTimeout(()=>document.getElementById('adminLoginError').style.display='none', 3000);
+  }
+}
+
+async function changeAdminPass() {
+  const oldP = document.getElementById('oldPass').value.trim();
+  const newP = document.getElementById('newPass').value.trim();
+  const confP = document.getElementById('confirmPass').value.trim();
+  const msg = document.getElementById('passChangeMsg');
+  if(!oldP||!newP||!confP) { showToast('❌ Sab fields bharo'); return; }
+  if(newP.length < 6) { msg.style.display='block'; msg.style.color='var(--red)'; msg.textContent='❌ Password kam se kam 6 characters ka hona chahiye'; return; }
+  if(newP !== confP) { msg.style.display='block'; msg.style.color='var(--red)'; msg.textContent='❌ New password aur confirm password same nahi hain'; return; }
+  const oldHash = await sha256(oldP);
+  if(oldHash !== getStoredPassHash()) { msg.style.display='block'; msg.style.color='var(--red)'; msg.textContent='❌ Purana password galat hai'; return; }
+  const newHash = await sha256(newP);
+  localStorage.setItem('dk_admin_pass', newHash);
+  msg.style.display='block'; msg.style.color='var(--green)'; msg.textContent='✅ Password successfully change ho gaya! Yaad rakhein: '+newP;
+  document.getElementById('oldPass').value='';
+  document.getElementById('newPass').value='';
+  document.getElementById('confirmPass').value='';
+  showToast('✅ Admin password update ho gaya!');
+}
+
+function adminLogout() {
+  adminUnlocked = false;
+  sessionStorage.removeItem('dk_admin_session');
+  document.getElementById('adminLoginGate').style.display = 'block';
+  document.getElementById('adminContent').style.display = 'none';
+  document.getElementById('adminPassInput').value = '';
+  showToast('👋 Admin logout ho gaya');
+}
+
+// Auto-login if session active (same tab reload)
+function checkAdminSession() {
+  if(sessionStorage.getItem('dk_admin_session') === '1') {
+    adminUnlocked = true;
+    document.getElementById('adminLoginGate').style.display = 'none';
+    document.getElementById('adminContent').style.display = 'block';
+    initAdminCommission();
+    checkAllApis();
+  }
+}
+
+// ============================================================
+// API KEY MANAGEMENT — localStorage mein save
+// ============================================================
+function saveUnsplashKey() {
+  const key = document.getElementById('unsplash-key').value.trim();
+  if(!key) { showToast('❌ Key dalein'); return; }
+  localStorage.setItem('dk_unsplash_key', key);
+  document.getElementById('api-status-unsplash').textContent = 'ACTIVE';
+  document.getElementById('api-status-unsplash').style.background = '#dcfce7';
+  document.getElementById('api-status-unsplash').style.color = '#15803d';
+  showToast('✅ Unsplash key save ho gaya! Ab real images aayenge.');
+}
+function saveRapidKey() {
+  const key = document.getElementById('rapidapi-key').value.trim();
+  if(!key) { showToast('❌ Key dalein'); return; }
+  localStorage.setItem('dk_rapidapi_key', key);
+  document.getElementById('api-status-unsplash') && showToast('✅ RapidAPI key save ho gaya!');
+  showToast('✅ RapidAPI key save ho gaya!');
+}
+function saveBestBuyKey() {
+  const key = document.getElementById('bestbuy-key').value.trim();
+  if(!key) { showToast('❌ Key dalein'); return; }
+  localStorage.setItem('dk_bestbuy_key', key);
+  showToast('✅ Best Buy API key save ho gaya!');
+}
+
+// ============================================================
+// API STATUS CHECK
+// ============================================================
+async function checkAllApis() {
+  // Test FakeStore
+  try {
+    const r = await fetch('https://fakestoreapi.com/products/1');
+    const el = document.getElementById('api-status-fake');
+    if(r.ok && el) { el.textContent='✅ LIVE'; el.style.background='#dcfce7'; el.style.color='#15803d'; }
+  } catch(e) {
+    const el = document.getElementById('api-status-fake');
+    if(el) { el.textContent='❌ DOWN'; el.style.background='#fee2e2'; el.style.color='#dc2626'; }
+  }
+  // Test DummyJSON
+  try {
+    const r = await fetch('https://dummyjson.com/products/1');
+    const el = document.getElementById('api-status-dummy');
+    if(r.ok && el) { el.textContent='✅ LIVE'; el.style.background='#dcfce7'; el.style.color='#15803d'; }
+  } catch(e) {
+    const el = document.getElementById('api-status-dummy');
+    if(el) { el.textContent='❌ DOWN'; el.style.background='#fee2e2'; el.style.color='#dc2626'; }
+  }
+}
+
+async function testApi(which) {
+  showToast('🔄 Testing '+which+' API...');
+  if(which==='fake') {
+    try {
+      const r = await fetch('https://fakestoreapi.com/products?limit=2');
+      const d = await r.json();
+      showToast('✅ FakeStore: '+d.length+' products fetched!');
+    } catch(e) { showToast('❌ FakeStore API error: '+e.message); }
+  } else if(which==='dummy') {
+    try {
+      const r = await fetch('https://dummyjson.com/products?limit=2');
+      const d = await r.json();
+      showToast('✅ DummyJSON: '+d.products.length+' products!');
+    } catch(e) { showToast('❌ DummyJSON error: '+e.message); }
+  }
+}
+
+// ============================================================
+// LIVE DATA APIS
+// FakeStore: https://fakestoreapi.com (MIT License, FREE, no key)
+// DummyJSON: https://dummyjson.com (FREE, no key, 100+ products)
+// Both work directly from browser — no server needed
+// ============================================================
+async function fetchLiveProducts(category, limit) {
+  try {
+    const url = category
+      ? `https://fakestoreapi.com/products/category/${encodeURIComponent(category)}?limit=${limit||8}`
+      : `https://fakestoreapi.com/products?limit=${limit||8}`;
+    const res = await fetch(url);
+    if(!res.ok) throw new Error('FakeStore error');
+    return await res.json();
+  } catch(e) { return null; }
+}
+
+async function fetchDummyProducts(category, limit) {
+  try {
+    const url = category
+      ? `https://dummyjson.com/products/category/${encodeURIComponent(category)}?limit=${limit||8}`
+      : `https://dummyjson.com/products?limit=${limit||8}`;
+    const res = await fetch(url);
+    if(!res.ok) throw new Error('DummyJSON error');
+    const data = await res.json();
+    return data.products || data;
+  } catch(e) { return null; }
+}
+
+// Unsplash image fetch (requires key — save in admin panel)
+async function getUnsplashImage(query) {
+  const key = localStorage.getItem('dk_unsplash_key');
+  if(!key) return null;
+  try {
+    const r = await fetch(`https://api.unsplash.com/photos/random?query=${encodeURIComponent(query)}&client_id=${key}`);
+    const d = await r.json();
+    return d.urls?.small || null;
+  } catch(e) { return null; }
+}
+
+function apiToCard(p, cb, source) {
+  let inr, inrOld, img, name;
+  if(source === 'dummy') {
+    inr = '₹' + Math.round(p.price * 84).toLocaleString('en-IN');
+    inrOld = '₹' + Math.round(p.price * 84 / (1 - p.discountPercentage/100)).toLocaleString('en-IN');
+    img = p.thumbnail || p.images?.[0];
+    name = p.title;
+  } else {
+    inr = '₹' + Math.round(p.price * 84).toLocaleString('en-IN');
+    inrOld = '₹' + Math.round(p.price * 84 * 1.25).toLocaleString('en-IN');
+    img = p.image;
+    name = p.title;
+  }
+  const disc = source === 'dummy' ? Math.round(p.discountPercentage)+'% off' : '20% off';
+  return `<div class="deal-card" onclick="goAffiliate('amazon')">
+    <div class="deal-img"><img src="${img}" alt="${name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=emoji-fallback style=display:flex>🛒</div>'"></div>
+    <div class="deal-info">
+      <div class="deal-name">${name}</div>
+      <div class="deal-price"><span class="current">${inr}</span><span class="original">${inrOld}</span><span class="off">${disc}</span></div>
+      <span class="deal-cb">+ ${cb}</span>
+    </div>
+  </div>`;
+}
+
+function apiToProductCard(p, cb, source) {
+  let inr, inrOld, img, name, brand, disc;
+  if(source === 'dummy') {
+    inr = '₹' + Math.round(p.price * 84).toLocaleString('en-IN');
+    inrOld = '₹' + Math.round(p.price * 84 / (1 - p.discountPercentage/100)).toLocaleString('en-IN');
+    img = p.thumbnail;
+    name = p.title;
+    brand = p.brand || p.category;
+    disc = Math.round(p.discountPercentage)+'% off';
+  } else {
+    inr = '₹' + Math.round(p.price * 84).toLocaleString('en-IN');
+    inrOld = '₹' + Math.round(p.price * 84 * 1.25).toLocaleString('en-IN');
+    img = p.image;
+    name = p.title;
+    brand = p.category;
+    disc = '20% off';
+  }
+  const rating = p.rating?.rate ? '⭐ '+p.rating.rate : (p.rating ? '⭐ '+p.rating : '');
+  return `<div class="product-card" onclick="goAffiliate('amazon')">
+    <div class="product-img"><img src="${img}" alt="${name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=emoji-fallback style=display:flex>🛒</div>'"></div>
+    <div class="product-info">
+      <div class="product-brand">${brand}</div>
+      <div class="product-name">${name}</div>
+      <div class="product-pricing"><span class="price">${inr}</span><span class="old">${inrOld}</span><span class="disc">${disc}</span></div>
+      <span class="product-cb">+ ${cb}</span>${rating ? '<div style="font-size:11px;color:#6b7280;margin-top:3px">'+rating+'</div>' : ''}
+      <button class="product-buy" onclick="goAffiliate('amazon');event.stopPropagation()">Buy Now →</button>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// STATIC DATA
+// ============================================================
+const STORES = [
+  {name:'Amazon',logo:'amazon',cb:'Upto 8% Cashback',offer:'Upto 80% Off',tag:'all',url:AMAZON_HOME},
+  {name:'Flipkart',logo:'flipkart',cb:'Upto 7% Cashback',offer:'50-90% Off',tag:'all',url:FLIPKART_HOME},
+  {name:'Myntra',logo:'myntra',cb:'Upto 6% Cashback',offer:'Sale Live Now',tag:'fashion',url:'https://www.myntra.com/?ref='+AFFILIATE_TAG},
+  {name:'AJIO',logo:'ajio',cb:'Upto 12% Cashback',offer:'Upto 80% Off',tag:'fashion',url:'https://www.ajio.com/?affid='+AFFILIATE_TAG},
+  {name:'Nykaa',logo:'nykaa',cb:'Upto 9% Cashback',offer:'Upto 60% Off',tag:'beauty',url:'https://www.nykaa.com/?affid='+AFFILIATE_TAG},
+  {name:'Reliance Digital',logo:'reliance',cb:'Upto 3% Cashback',offer:'Upto 50% Off',tag:'electronics',url:'https://www.reliancedigital.in/?affid='+AFFILIATE_TAG},
+  {name:'Agoda',logo:'agoda',cb:'Flat 5.5% Cashback',offer:'Hotel Deals',tag:'travel',url:'https://www.agoda.com/?affid='+AFFILIATE_TAG},
+  {name:'Hyugalife',logo:'hyugalife',cb:'Upto 10% Cashback',offer:'Upto 60% Off',tag:'beauty',url:'https://www.hyugalife.com/?affid='+AFFILIATE_TAG},
+  {name:'MakeMyTrip',logo:'makemytrip',cb:'Upto ₹800 Cashback',offer:'Flat Cashback',tag:'travel',url:'https://www.makemytrip.com/?affid='+AFFILIATE_TAG},
+  {name:'Expedia',logo:'expedia',cb:'Upto 8% Cashback',offer:'5% Off Code',tag:'travel',url:'https://www.expedia.co.in/?affid='+AFFILIATE_TAG},
+  {name:'Dell',logo:'dell',cb:'Flat 1.5% Cashback',offer:'Upto 60% Off',tag:'electronics',url:'https://www.dell.com/en-in?affid='+AFFILIATE_TAG},
+  {name:'FirstCry',logo:'firstcry',cb:'Upto ₹35 Cashback',offer:'Upto 60% Off',tag:'health',url:'https://www.firstcry.com/?affid='+AFFILIATE_TAG},
+  {name:'Swiggy',logo:'swiggy',cb:'₹120/order',offer:'Food Deals',tag:'food',url:'https://www.swiggy.com/?affid='+AFFILIATE_TAG},
+  {name:'Zomato',logo:'zomato',cb:'₹100/order',offer:'Food Deals',tag:'food',url:'https://www.zomato.com/?affid='+AFFILIATE_TAG},
+  {name:'PharmEasy',logo:'nykaa',cb:'12% Cashback',offer:'Buy 1 Get 1',tag:'health',url:'https://www.pharmeasy.in/?affid='+AFFILIATE_TAG},
+];
+const LOGOS = {
+  amazon:`<div class="logo-amazon">amazon<span class="arr">↗</span></div>`,
+  flipkart:`<div class="logo-flipkart"><div class="fk-box">F</div><div class="fk-text">Flipkart</div></div>`,
+  myntra:`<div class="logo-myntra">myntra</div>`,
+  ajio:`<div class="logo-ajio">AJIO</div>`,
+  nykaa:`<div class="logo-nykaa"><div class="dot"></div>nykaa</div>`,
+  reliance:`<div class="logo-reliance">Reliance<br>digital</div>`,
+  agoda:`<div class="logo-agoda">agoda</div>`,
+  hyugalife:`<div class="logo-hyugalife">Hyugalife</div>`,
+  makemytrip:`<div style="color:#d0211c;font-weight:700;font-size:11px;text-align:center;line-height:1.2">Make<br>My<br>Trip</div>`,
+  expedia:`<div class="logo-expedia">✈ Expedia</div>`,
+  dell:`<div class="logo-dell">DELL</div>`,
+  firstcry:`<div class="logo-firstcry">firstcry</div>`,
+  swiggy:`<div class="logo-swiggy">swiggy</div>`,
+  zomato:`<div class="logo-zomato">zomato</div>`,
+};
+const STATIC_PRODUCTS = {
+  mobiles:[
+    {n:'Samsung Galaxy S25 Ultra',b:'Samsung',p:'₹1,24,999',op:'₹1,34,999',d:'7% off',cb:'8% CB',emoji:'📱'},
+    {n:'iPhone 16 Pro Max',b:'Apple',p:'₹1,59,900',op:'₹1,79,900',d:'11% off',cb:'8% CB',emoji:'📱'},
+    {n:'OnePlus 13',b:'OnePlus',p:'₹52,999',op:'₹61,999',d:'14% off',cb:'8% CB',emoji:'📱'},
+    {n:'Realme 14 Pro+',b:'Realme',p:'₹29,999',op:'₹35,999',d:'16% off',cb:'8% CB',emoji:'📱'},
+    {n:'Redmi Note 14 Pro',b:'Xiaomi',p:'₹19,999',op:'₹24,999',d:'20% off',cb:'8% CB',emoji:'📱'},
+    {n:'Vivo V40 Pro',b:'Vivo',p:'₹39,999',op:'₹45,999',d:'13% off',cb:'8% CB',emoji:'📱'},
+    {n:'Google Pixel 9',b:'Google',p:'₹62,999',op:'₹79,999',d:'21% off',cb:'8% CB',emoji:'📱'},
+    {n:'Motorola Edge 50',b:'Motorola',p:'₹23,999',op:'₹28,999',d:'17% off',cb:'8% CB',emoji:'📱'},
+  ],
+  headphones:[
+    {n:'Sony WH-1000XM5',b:'Sony',p:'₹24,990',op:'₹34,990',d:'28% off',cb:'8% CB',emoji:'🎧'},
+    {n:'BoAt Rockerz 570',b:'BoAt',p:'₹2,499',op:'₹4,999',d:'50% off',cb:'8% CB',emoji:'🎧'},
+    {n:'JBL Tune 770NC',b:'JBL',p:'₹4,999',op:'₹8,999',d:'44% off',cb:'8% CB',emoji:'🎧'},
+    {n:'Apple AirPods Pro 2',b:'Apple',p:'₹18,990',op:'₹26,900',d:'29% off',cb:'8% CB',emoji:'🎧'},
+    {n:'Noise Buds Connect 2',b:'Noise',p:'₹1,299',op:'₹2,999',d:'56% off',cb:'8% CB',emoji:'🎧'},
+    {n:'Bose QuietComfort 45',b:'Bose',p:'₹28,500',op:'₹39,900',d:'28% off',cb:'8% CB',emoji:'🎧'},
+  ],
+  laptops:[
+    {n:'Dell Inspiron 15 i5',b:'Dell',p:'₹42,990',op:'₹55,990',d:'23% off',cb:'1.5% CB',emoji:'💻'},
+    {n:'HP Pavilion 15 IPS',b:'HP',p:'₹44,990',op:'₹56,990',d:'21% off',cb:'8% CB',emoji:'💻'},
+    {n:'Lenovo IdeaPad Slim 5',b:'Lenovo',p:'₹43,490',op:'₹57,490',d:'24% off',cb:'8% CB',emoji:'💻'},
+    {n:'ASUS VivoBook 15',b:'ASUS',p:'₹45,990',op:'₹58,990',d:'22% off',cb:'8% CB',emoji:'💻'},
+    {n:'MacBook Air M2',b:'Apple',p:'₹89,900',op:'₹1,14,900',d:'21% off',cb:'8% CB',emoji:'💻'},
+    {n:'Acer Aspire 5',b:'Acer',p:'₹38,990',op:'₹49,990',d:'22% off',cb:'8% CB',emoji:'💻'},
+  ],
+  beauty:[{n:'Nykaa Radiance Serum',b:'Nykaa',p:'₹899',op:'₹1,299',d:'31% off',cb:'9% CB',emoji:'✨'},{n:'MamaEarth Vitamin C',b:'MamaEarth',p:'₹199',op:'₹299',d:'33% off',cb:'10% CB',emoji:'🌿'},{n:'Lakme Lipstick',b:'Lakme',p:'₹399',op:'₹599',d:'33% off',cb:'9% CB',emoji:'💄'},{n:'WoW Hair Oil',b:'WoW',p:'₹499',op:'₹799',d:'37% off',cb:'8% CB',emoji:'💇'},{n:'Foxtale Moisturizer',b:'Foxtale',p:'₹599',op:'₹899',d:'33% off',cb:'8% CB',emoji:'🧴'},{n:'Biotique Cream',b:'Biotique',p:'₹149',op:'₹249',d:'40% off',cb:'9% CB',emoji:'💆'}],
+  menfashion:[{n:'Allen Solly Shirt',b:'Allen Solly',p:'₹999',op:'₹1,799',d:'44% off',cb:'12% CB',emoji:'👔'},{n:"Levi's 511 Jeans",b:"Levi's",p:'₹2,499',op:'₹3,999',d:'37% off',cb:'12% CB',emoji:'👖'},{n:'H&M T-Shirt',b:'H&M',p:'₹699',op:'₹999',d:'30% off',cb:'12% CB',emoji:'👕'},{n:'Van Heusen Trousers',b:'Van Heusen',p:'₹1,299',op:'₹2,199',d:'40% off',cb:'12% CB',emoji:'👔'},{n:'Peter England Blazer',b:'Peter England',p:'₹4,499',op:'₹7,999',d:'43% off',cb:'12% CB',emoji:'🧥'},{n:'U.S. Polo Shirt',b:'U.S. Polo',p:'₹1,199',op:'₹1,999',d:'40% off',cb:'12% CB',emoji:'👕'}],
+  womenfashion:[{n:'W Kurta Set',b:'W',p:'₹1,199',op:'₹2,199',d:'45% off',cb:'12% CB',emoji:'👗'},{n:'Biba Anarkali',b:'Biba',p:'₹1,999',op:'₹3,499',d:'42% off',cb:'12% CB',emoji:'👗'},{n:'Libas Saree',b:'Libas',p:'₹899',op:'₹1,699',d:'47% off',cb:'12% CB',emoji:'🥻'},{n:'ONLY Dress',b:'ONLY',p:'₹1,299',op:'₹2,299',d:'43% off',cb:'12% CB',emoji:'👗'},{n:'FabAlley Jumpsuit',b:'FabAlley',p:'₹1,599',op:'₹2,799',d:'42% off',cb:'12% CB',emoji:'👗'},{n:'Zara Top',b:'Zara',p:'₹2,490',op:'₹3,490',d:'28% off',cb:'12% CB',emoji:'👚'}],
+  menshoes:[{n:'Adidas Running',b:'Adidas',p:'₹4,499',op:'₹5,999',d:'25% off',cb:'12% CB',emoji:'👟'},{n:'Red Chief Formal',b:'Red Chief',p:'₹2,199',op:'₹3,499',d:'37% off',cb:'12% CB',emoji:'👞'},{n:'Puma Sneakers',b:'Puma',p:'₹3,499',op:'₹4,999',d:'30% off',cb:'12% CB',emoji:'👟'},{n:'Woodland Trekking',b:'Woodland',p:'₹3,999',op:'₹5,999',d:'33% off',cb:'12% CB',emoji:'🥾'},{n:'Campus Running',b:'Campus',p:'₹1,299',op:'₹1,999',d:'35% off',cb:'12% CB',emoji:'👟'},{n:'Bata Derby',b:'Bata',p:'₹1,499',op:'₹2,499',d:'40% off',cb:'12% CB',emoji:'👞'}],
+  womenshoes:[{n:'Metro Block Heels',b:'Metro',p:'₹1,999',op:'₹3,199',d:'37% off',cb:'12% CB',emoji:'👠'},{n:'Clarks Sandals',b:'Clarks',p:'₹3,499',op:'₹5,499',d:'36% off',cb:'12% CB',emoji:'🩴'},{n:'Bata Moccasins',b:'Bata',p:'₹1,199',op:'₹1,999',d:'40% off',cb:'12% CB',emoji:'🥿'},{n:'Inc.5 Wedge',b:'Inc.5',p:'₹1,499',op:'₹2,499',d:'40% off',cb:'12% CB',emoji:'👡'},{n:'Nike Women',b:'Nike',p:'₹6,495',op:'₹8,495',d:'23% off',cb:'12% CB',emoji:'👟'},{n:'Crocs Clog',b:'Crocs',p:'₹3,299',op:'₹4,499',d:'26% off',cb:'12% CB',emoji:'🥿'}],
+  grocery:[{n:'Tata Salt 1kg',b:'Tata',p:'₹28',op:'₹32',d:'12% off',cb:'8% CB',emoji:'🧂'},{n:'Aashirvaad Atta 5kg',b:'Aashirvaad',p:'₹215',op:'₹260',d:'17% off',cb:'8% CB',emoji:'🌾'},{n:'Amul Butter 500g',b:'Amul',p:'₹255',op:'₹280',d:'8% off',cb:'8% CB',emoji:'🧈'},{n:'Surf Excel 1L',b:'Surf Excel',p:'₹299',op:'₹359',d:'16% off',cb:'8% CB',emoji:'🧺'},{n:'Maggi 12pk',b:'Maggi',p:'₹125',op:'₹144',d:'13% off',cb:'8% CB',emoji:'🍜'},{n:'Tropicana 1L',b:'Tropicana',p:'₹99',op:'₹125',d:'20% off',cb:'8% CB',emoji:'🍊'}],
+  diapers:[{n:'Pampers S 44pc',b:'Pampers',p:'₹649',op:'₹899',d:'27% off',cb:'₹35 CB',emoji:'👶'},{n:'Huggies M 42pc',b:'Huggies',p:'₹599',op:'₹799',d:'25% off',cb:'₹35 CB',emoji:'🍼'},{n:'MamyPoko L 40pc',b:'MamyPoko',p:'₹549',op:'₹749',d:'26% off',cb:'₹35 CB',emoji:'👶'},{n:'Himalaya Wipes',b:'Himalaya',p:'₹199',op:'₹269',d:'25% off',cb:'₹35 CB',emoji:'🌿'},{n:"Little's Wipes",b:"Little's",p:'₹149',op:'₹199',d:'25% off',cb:'₹35 CB',emoji:'🌸'},{n:"Johnson's Powder",b:"Johnson's",p:'₹189',op:'₹249',d:'24% off',cb:'₹35 CB',emoji:'🍼'}],
+  baby:[{n:"Johnson's Shampoo",b:"Johnson's",p:'₹199',op:'₹269',d:'26% off',cb:'₹35 CB',emoji:'🍼'},{n:'Himalaya Baby Lotion',b:'Himalaya',p:'₹249',op:'₹329',d:'24% off',cb:'₹35 CB',emoji:'🌿'},{n:'Mee Mee Bottle',b:'Mee Mee',p:'₹299',op:'₹449',d:'33% off',cb:'₹35 CB',emoji:'🍼'},{n:'Fisher-Price Toy',b:'Fisher-Price',p:'₹999',op:'₹1,499',d:'33% off',cb:'₹35 CB',emoji:'🧸'},{n:'Chicco Baby Carrier',b:'Chicco',p:'₹3,999',op:'₹5,999',d:'33% off',cb:'₹35 CB',emoji:'👶'},{n:'Graco Stroller',b:'Graco',p:'₹8,499',op:'₹12,999',d:'34% off',cb:'₹35 CB',emoji:'🛒'},{n:'Pigeon Nursing Bottle',b:'Pigeon',p:'₹349',op:'₹499',d:'30% off',cb:'₹35 CB',emoji:'🍼'},{n:'LuvLap Baby Swing',b:'LuvLap',p:'₹2,799',op:'₹3,999',d:'30% off',cb:'₹35 CB',emoji:'🎠'}],
+  electronics:[{n:'Samsung 55" 4K TV',b:'Samsung',p:'₹44,990',op:'₹64,990',d:'30% off',cb:'3% CB',emoji:'📺'},{n:'Mi Soundbar 40W',b:'Xiaomi',p:'₹3,999',op:'₹5,999',d:'33% off',cb:'8% CB',emoji:'🔊'},{n:'Canon EOS 1500D',b:'Canon',p:'₹28,990',op:'₹39,990',d:'27% off',cb:'3% CB',emoji:'📷'},{n:'Anker Power Bank',b:'Anker',p:'₹2,199',op:'₹3,499',d:'37% off',cb:'8% CB',emoji:'🔋'},{n:'Apple Watch S9',b:'Apple',p:'₹35,900',op:'₹44,900',d:'20% off',cb:'8% CB',emoji:'⌚'},{n:'SanDisk 1TB SSD',b:'SanDisk',p:'₹6,499',op:'₹9,999',d:'35% off',cb:'8% CB',emoji:'💾'}],
+  popular:[{n:'Samsung Galaxy S25',b:'Samsung',p:'₹74,999',op:'₹84,999',d:'11% off',cb:'8% CB',emoji:'📱'},{n:'Boat Airdopes 141',b:'BoAt',p:'₹999',op:'₹2,499',d:'59% off',cb:'8% CB',emoji:'🎧'},{n:'Allen Solly Shirt',b:'Allen Solly',p:'₹999',op:'₹1,799',d:'44% off',cb:'12% CB',emoji:'👔'},{n:'Nykaa Serum',b:'Nykaa',p:'₹599',op:'₹899',d:'33% off',cb:'9% CB',emoji:'✨'},{n:'Dell Laptop',b:'Dell',p:'₹42,990',op:'₹55,990',d:'23% off',cb:'1.5% CB',emoji:'💻'},{n:'Pampers Diapers',b:'Pampers',p:'₹649',op:'₹899',d:'27% off',cb:'₹35 CB',emoji:'👶'},{n:'iPhone 16',b:'Apple',p:'₹79,900',op:'₹89,900',d:'11% off',cb:'8% CB',emoji:'📱'},{n:'Adidas Shoes',b:'Adidas',p:'₹4,499',op:'₹5,999',d:'25% off',cb:'12% CB',emoji:'👟'}]
+};
+const CAT_CONFIG = {
+  mobiles:{icon:'📱',title:'Mobile Phones',count:'383 products',filters:true},
+  headphones:{icon:'🎧',title:'Headphones',count:'142 products',filters:false},
+  laptops:{icon:'💻',title:'Laptops',count:'215 products',filters:false},
+  beauty:{icon:'💄',title:'Beauty & Personal Care',count:'489 products',filters:false},
+  menfashion:{icon:'👔',title:'Men Fashion',count:'1,240 products',filters:false},
+  womenfashion:{icon:'👗',title:'Women Fashion',count:'1,890 products',filters:false},
+  menshoes:{icon:'👞',title:'Men Shoes',count:'356 products',filters:false},
+  womenshoes:{icon:'👠',title:'Women Shoes',count:'428 products',filters:false},
+  grocery:{icon:'🛒',title:'Grocery',count:'2,100 products',filters:false},
+  diapers:{icon:'👶',title:'Diapers & Baby Care',count:'89 products',filters:false},
+  baby:{icon:'🍼',title:'Baby Products',count:'245 products',filters:false},
+  electronics:{icon:'💻',title:'Electronics',count:'680 products',filters:false},
+  popular:{icon:'⭐',title:'Most Popular',count:'Popular picks',filters:false},
+};
+const COUPONS = [
+  {store:'Amazon',code:'AZNCB2026',disc:'8%',type:'Cashback',title:'Flat 8% on All Orders',desc:'Min ₹999. All categories.'},
+  {store:'Flipkart',code:'FKCB7',disc:'7%',type:'Cashback',title:'7% on Fashion',desc:'Big Saving Days. Max ₹500.'},
+  {store:'AJIO',code:'AJIO12',disc:'12%',type:'Cashback',title:'12% AJIO Supercash',desc:'Min cart ₹1499.'},
+  {store:'Myntra',code:'MNTR50',disc:'₹50',type:'Off',title:'₹50 Off First Order',desc:'New users. Min ₹299.'},
+  {store:'Nykaa',code:'NYKAA9',disc:'9%',type:'Cashback',title:'9% on Beauty',desc:'No min order.'},
+  {store:'Swiggy',code:'SWIGGY120',disc:'₹120',type:'Cashback',title:'₹120/Order',desc:'Food delivery.'},
+  {store:'PharmEasy',code:'PHARMA12',disc:'12%',type:'Cashback',title:'12% on Medicines',desc:'No min order.'},
+  {store:'MakeMyTrip',code:'MMTCB800',disc:'₹800',type:'Cashback',title:'₹800 Flight CB',desc:'Min booking ₹3000.'},
+];
+
+// ============================================================
+// PAGE SYSTEM
+// ============================================================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el = document.getElementById('page-'+name);
+  if(el) { el.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  const tab = document.getElementById('tab-'+name);
+  if(tab) tab.classList.add('active');
+  closeSidebar();
+  if(name==='home') initHome();
+  if(name==='stores') initStores('all');
+  if(name==='deals') initDeals();
+  if(name==='coupons') initCoupons();
+  if(name==='fashion') initFashion();
+  if(name==='electronics') initElectronics();
+  if(name==='travel') initTravel();
+  if(name==='admin') {
+    if(!adminUnlocked && sessionStorage.getItem('dk_admin_session')!=='1') {
+      document.getElementById('adminLoginGate').style.display='block';
+      document.getElementById('adminContent').style.display='none';
+    } else {
+      checkAdminSession();
+    }
+  }
+}
+function showCatPage(cat) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-category').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  initCategoryPage(cat);
+  closeSidebar();
+}
+function setActiveNav(el) { document.querySelectorAll('.bottom-nav-item').forEach(b=>b.classList.remove('active')); el.classList.add('active'); }
+function setSortBtn(el) { el.closest('.sort-bar').querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active'); }
+
+// ============================================================
+// SIDEBAR
+// ============================================================
+function toggleSidebar() {
+  const s=document.getElementById('sidebar'),o=document.getElementById('sidebarOverlay'),b=document.getElementById('burgerBtn');
+  s.classList.contains('open')?closeSidebar():(s.classList.add('open'),o.classList.add('show'),b.classList.add('open'));
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+  document.getElementById('burgerBtn').classList.remove('open');
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+function openAuth(tab) { document.getElementById('authModal').classList.add('show'); switchTab(tab); }
+function closeAuth() { document.getElementById('authModal').classList.remove('show'); }
+function switchTab(t) {
+  const il=t==='login';
+  document.getElementById('loginTab').classList.toggle('active',il);
+  document.getElementById('signupTab').classList.toggle('active',!il);
+  document.getElementById('loginForm').style.display=il?'block':'none';
+  document.getElementById('signupForm').style.display=il?'none':'block';
+  document.getElementById('signupBonus').style.display=il?'none':'block';
+}
+function loginSuccess() {
+  // Save login state
+  const nameEl = document.getElementById('signupForm').style.display!=='none'
+    ? document.querySelector('#signupForm input')
+    : document.querySelector('#loginForm input');
+  const name = nameEl?.value || 'User';
+  localStorage.setItem('dk_user_name', name);
+  localStorage.setItem('dk_logged_in','1');
+  closeAuth();
+  showToast('✅ Welcome! '+name);
+}
+document.getElementById('authModal').addEventListener('click',function(e){if(e.target===this)closeAuth();});
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ============================================================
+// AFFILIATE & DEEP LINKS
+// ============================================================
+function goAffiliate(store) {
+  const urls={amazon:AMAZON_HOME,flipkart:FLIPKART_HOME,agoda:'https://www.agoda.com/?affid='+AFFILIATE_TAG,makemytrip:'https://www.makemytrip.com/?affid='+AFFILIATE_TAG,expedia:'https://www.expedia.co.in/?affid='+AFFILIATE_TAG};
+  window.open(urls[store]||AMAZON_HOME,'_blank');
+}
+function goStore(name) {
+  const s=STORES.find(x=>x.name===name);
+  const url=s?s.url:AMAZON_HOME;
+  const deepLinks={'Amazon':'amzn://home','Flipkart':'flipkart://home','Myntra':'myntra://home','AJIO':'ajio://home','Swiggy':'swiggy://home','Zomato':'zomato://home','MakeMyTrip':'mmt://home'};
+  const deep=deepLinks[name];
+  if(deep&&/Android|iPhone|iPad/i.test(navigator.userAgent)){
+    const t=Date.now(); window.location.href=deep;
+    setTimeout(()=>{ if(Date.now()-t<2000) window.open(url,'_blank'); },1000);
+  } else { window.open(url,'_blank'); }
+  showToast('🔗 '+name+' khul raha hai...');
+}
+
+// ============================================================
+// LINK CONVERTER
+// ============================================================
+function convertLink() {
+  const url=document.getElementById('converterInput').value.trim();
+  if(!url){showToast('❌ URL paste karein');return;}
+  let out=url;
+  if(url.includes('amazon.in')||url.includes('amzn.to')) out=url+(url.includes('?')?'&':'?')+'tag='+AFFILIATE_TAG;
+  else if(url.includes('flipkart.com')) out=url+(url.includes('?')?'&':'?')+'affid='+AFFILIATE_TAG;
+  else{showToast('⚠️ Amazon ya Flipkart URL dalein');return;}
+  document.getElementById('convertedUrlText').textContent=out;
+  document.getElementById('convertedUrl').style.display='block';
+  showToast('✅ Affiliate link ready!');
+}
+
+// ============================================================
+// CASHBACK CALCULATOR
+// ============================================================
+function calcCashback() {
+  const amt=parseFloat(document.getElementById('calcAmount').value)||0;
+  const rate=parseFloat(document.getElementById('calcStore').value)||0;
+  if(!amt){showToast('❌ Amount dalein');return;}
+  document.getElementById('calcAmount2').textContent='₹'+(amt*rate/100).toFixed(2);
+  document.getElementById('calcResult').style.display='block';
+}
+
+// ============================================================
+// COUNTDOWN
+// ============================================================
+let cdSecs=9900;
+setInterval(()=>{
+  const h=Math.floor(cdSecs/3600),m=Math.floor((cdSecs%3600)/60),s=cdSecs%60;
+  ['cdH','cdM','cdS'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=String([h,m,s][i]).padStart(2,'0');});
+  if(cdSecs>0)cdSecs--;
+},1000);
+
+// ============================================================
+// PRICE TRACKER
+// ============================================================
+function trackPrice() {
+  const url=document.getElementById('trackerUrl').value.trim();
+  if(!url){showToast('❌ URL paste karein');return;}
+  const n=['Samsung Galaxy S24','iPhone 15','OnePlus 12'][Math.floor(Math.random()*3)];
+  const base=Math.floor(Math.random()*30000)+10000;
+  document.getElementById('trackedName').textContent=n;
+  document.getElementById('trackedPrice').textContent='₹'+base.toLocaleString('en-IN');
+  document.getElementById('trackedLow').textContent='Lowest: ₹'+(base-Math.floor(base*.12)).toLocaleString('en-IN');
+  document.getElementById('targetPrice').textContent='₹'+Math.round(base*.9).toLocaleString('en-IN');
+  const chart=document.getElementById('priceChart'); chart.innerHTML='';
+  const lbl=document.getElementById('chartLabels'); lbl.innerHTML='';
+  for(let i=0;i<20;i++){
+    const h=Math.floor(Math.random()*100)+60;
+    const price=base-Math.floor(Math.random()*base*.2);
+    chart.innerHTML+=`<div class="chart-bar" style="height:${h/160*160}px"><div class="tip">₹${price.toLocaleString('en-IN')}</div></div>`;
+    lbl.innerHTML+=`<span style="flex:1;text-align:center;font-size:9px;color:var(--muted)">${i===0?'1M':i===19?'Now':''}</span>`;
+  }
+  document.getElementById('trackerResult').style.display='block';
+}
+
+// ============================================================
+// TRAVEL
+// ============================================================
+function switchTravelTab(btn,tab) {
+  document.querySelectorAll('.travel-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['travelFlights','travelHotels','travelHoliday'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById({flights:'travelFlights',hotels:'travelHotels',holiday:'travelHoliday'}[tab]).style.display='block';
+}
+
+// ============================================================
+// RENDER HELPERS
+// ============================================================
+function renderDealCard(p) {
+  return `<div class="deal-card" onclick="goAffiliate('amazon')"><div class="deal-img"><div class="emoji-fallback" style="display:flex">${p.emoji}</div></div><div class="deal-info"><div class="deal-name">${p.n}</div><div class="deal-price"><span class="current">${p.p}</span><span class="original">${p.op}</span><span class="off">${p.d}</span></div><span class="deal-cb">+ ${p.cb}</span></div></div>`;
+}
+function renderProductCard(p) {
+  return `<div class="product-card" onclick="goAffiliate('amazon')"><div class="product-img"><div class="emoji-fallback" style="display:flex">${p.emoji}</div></div><div class="product-info"><div class="product-brand">${p.b}</div><div class="product-name">${p.n}</div><div class="product-pricing"><span class="price">${p.p}</span><span class="old">${p.op}</span><span class="disc">${p.d}</span></div><span class="product-cb">+ ${p.cb}</span><button class="product-buy" onclick="goAffiliate('amazon');event.stopPropagation()">Buy Now →</button></div></div>`;
+}
+function renderBrandCard(s) {
+  const logo=LOGOS[s.logo]||`<div style="font-weight:700;font-size:14px">${s.name}</div>`;
+  return `<div class="brand-card" onclick="goStore('${s.name}')"><div class="brand-top">${s.offer}</div><div class="brand-logo">${logo}</div><div class="brand-btn">${s.cb}</div></div>`;
+}
+function renderStoreCard(s) {
+  const logo=LOGOS[s.logo]||`<div style="font-weight:700;font-size:14px">${s.name}</div>`;
+  return `<div class="store-full-card" onclick="goStore('${s.name}')"><div class="store-full-logo">${logo}</div><div class="store-full-cb">${s.cb}</div><div class="store-full-offer">${s.offer}</div><button class="store-full-btn">Get Cashback</button></div>`;
+}
+
+// ============================================================
+// PAGE INITS
+// ============================================================
+let homeInited=false;
+async function initHome() {
+  if(homeInited) return; homeInited=true;
+  const bg=document.getElementById('brandsGrid');
+  if(bg) bg.innerHTML=STORES.map(renderBrandCard).join('');
+  const md=document.getElementById('mobilesDeals');
+  if(md) md.innerHTML=STATIC_PRODUCTS.mobiles.map(renderDealCard).join('');
+  // Flash deals — try DummyJSON first, then FakeStore, then static
+  const fw=document.getElementById('flashDealsWrap');
+  let liveFlash = await fetchDummyProducts('smartphones',8);
+  if(!liveFlash||!liveFlash.length) liveFlash = await fetchLiveProducts('electronics',8);
+  if(liveFlash&&liveFlash.length) {
+    const src = liveFlash[0].thumbnail ? 'dummy' : 'fake';
+    fw.innerHTML=`<div class="deals-scroll">${liveFlash.map(p=>apiToCard(p,'8% CB',src)).join('')}</div>`;
+    document.getElementById('liveStatus').textContent='✅ Live data loaded — '+liveFlash.length+' products (DummyJSON/FakeStore API)';
+  } else {
+    fw.innerHTML=`<div class="deals-scroll">${STATIC_PRODUCTS.electronics.map(renderDealCard).join('')}</div>`;
+    document.getElementById('liveStatus').textContent='⚠️ API unavailable — static data';
+  }
+  // Amazon live
+  const aw=document.getElementById('amazonLiveWrap');
+  let liveAmz = await fetchDummyProducts(null,8);
+  if(!liveAmz||!liveAmz.length) liveAmz = await fetchLiveProducts(null,8);
+  if(liveAmz&&liveAmz.length) {
+    const src = liveAmz[0].thumbnail ? 'dummy' : 'fake';
+    aw.innerHTML=`<div class="deals-scroll">${liveAmz.map(p=>apiToCard(p,'8% CB',src)).join('')}</div>`;
+  } else { aw.innerHTML=`<div class="deals-scroll">${STATIC_PRODUCTS.popular.map(renderDealCard).join('')}</div>`; }
+  // Fashion live
+  const flw=document.getElementById('fashionLiveWrap');
+  let liveFash = await fetchDummyProducts('womens-dresses',8);
+  if(!liveFash||!liveFash.length) liveFash = await fetchLiveProducts("women's clothing",8);
+  if(liveFash&&liveFash.length) {
+    const src = liveFash[0].thumbnail ? 'dummy' : 'fake';
+    flw.innerHTML=`<div class="deals-scroll">${liveFash.map(p=>apiToCard(p,'12% CB',src)).join('')}</div>`;
+  } else { flw.innerHTML=`<div class="deals-scroll">${STATIC_PRODUCTS.womenfashion.map(renderDealCard).join('')}</div>`; }
+}
+
+function initStores(filter) {
+  const sg=document.getElementById('storesGrid'); if(!sg) return;
+  sg.innerHTML=(filter==='all'?STORES:STORES.filter(s=>s.tag===filter||s.tag==='all')).map(renderStoreCard).join('');
+}
+function filterStores(f,btn) {
+  document.querySelectorAll('#page-stores .sort-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); initStores(f);
+}
+async function initDeals() {
+  const aw=document.getElementById('allDealsWrap');
+  if(aw&&aw.querySelector('.spinner')) {
+    let live = await fetchDummyProducts(null,10);
+    if(!live||!live.length) live = await fetchLiveProducts(null,10);
+    if(live&&live.length) { const src=live[0].thumbnail?'dummy':'fake'; aw.innerHTML=`<div class="deals-scroll">${live.map(p=>apiToCard(p,'8% CB',src)).join('')}</div>`; }
+    else { aw.innerHTML=`<div class="deals-scroll">${STATIC_PRODUCTS.popular.map(renderDealCard).join('')}</div>`; }
+  }
+  const ap=document.getElementById('allPharma');
+  if(ap&&!ap.children.length) ap.innerHTML=STATIC_PRODUCTS.grocery.map(renderDealCard).join('');
+  const ab=document.getElementById('allBeauty');
+  if(ab&&!ab.children.length) ab.innerHTML=STATIC_PRODUCTS.beauty.map(renderDealCard).join('');
+}
+function initCoupons() {
+  const cg=document.getElementById('couponsGrid'); if(!cg||cg.children.length) return;
+  cg.innerHTML=COUPONS.map(c=>`<div class="coupon-card"><div class="coupon-left"><div class="coupon-discount">${c.disc}</div><div class="coupon-type">${c.type}</div></div><div class="coupon-right"><div class="coupon-store">${c.store}</div><div class="coupon-title">${c.title}</div><div class="coupon-desc">${c.desc}</div><div class="coupon-code-wrap"><div class="coupon-code">${c.code}</div><button class="coupon-copy" onclick="copyCoupon('${c.code}',this)">Copy</button></div></div></div>`).join('');
+}
+function copyCoupon(code,btn) {
+  if(navigator.clipboard) navigator.clipboard.writeText(code);
+  btn.textContent='Copied!'; btn.classList.add('copied');
+  setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2000);
+  showToast('📋 '+code+' copied!');
+}
+async function initFashion() {
+  const fw=document.getElementById('fashionPageWrap');
+  if(fw&&fw.querySelector('.spinner')) {
+    let live = await fetchDummyProducts('womens-dresses',8);
+    if(!live||!live.length) live = await fetchLiveProducts("women's clothing",10);
+    if(live&&live.length) { const src=live[0].thumbnail?'dummy':'fake'; fw.innerHTML=`<div class="products-grid">${live.map(p=>apiToProductCard(p,'12% CB',src)).join('')}</div>`; }
+    else { fw.innerHTML=`<div class="deals-scroll">${STATIC_PRODUCTS.womenfashion.map(renderDealCard).join('')}</div>`; }
+  }
+  const fs=document.getElementById('fashionStores');
+  if(fs&&!fs.children.length) fs.innerHTML=STORES.filter(s=>s.tag==='fashion').map(renderStoreCard).join('');
+}
+async function initElectronics() {
+  const ew=document.getElementById('electronicsPageWrap');
+  if(ew&&ew.querySelector('.spinner')) {
+    let live = await fetchDummyProducts('laptops',8);
+    if(!live||!live.length) live = await fetchLiveProducts('electronics',12);
+    if(live&&live.length) { const src=live[0].thumbnail?'dummy':'fake'; ew.innerHTML=`<div class="products-grid">${live.map(p=>apiToProductCard(p,'3% CB',src)).join('')}</div>`; }
+    else { ew.innerHTML=`<div class="deals-scroll">${STATIC_PRODUCTS.electronics.map(renderDealCard).join('')}</div>`; }
+  }
+  const es=document.getElementById('electronicsStores');
+  if(es&&!es.children.length) es.innerHTML=STORES.filter(s=>s.tag==='electronics').map(renderStoreCard).join('');
+}
+function initTravel() {
+  const ts=document.getElementById('travelStores');
+  if(ts&&!ts.children.length) ts.innerHTML=STORES.filter(s=>s.tag==='travel').map(renderStoreCard).join('');
+}
+async function initCategoryPage(cat) {
+  const cfg=CAT_CONFIG[cat]||CAT_CONFIG.mobiles;
+  document.getElementById('catIcon').textContent=cfg.icon;
+  document.getElementById('catTitle').textContent=cfg.title;
+  document.getElementById('catCount').textContent=cfg.count;
+  const fp=document.getElementById('filtersPanel');
+  if(cfg.filters) {
+    fp.innerHTML=`<h3>🔧 Filters</h3><div class="filter-group"><h4>Price</h4><div class="price-range"><input type="number" placeholder="Min"><span>-</span><input type="number" placeholder="Max"></div><button class="price-go">GO</button></div><div class="filter-group"><h4>Brand</h4><input class="filter-search" placeholder="Search">${['Realme (65)','Samsung (61)','Redmi (46)','Motorola (43)','Vivo (36)','OnePlus (25)','Apple (11)'].map(b=>`<div class="filter-item"><input type="checkbox"><label>${b}</label></div>`).join('')}<div class="show-more">View More...</div></div><div class="filter-group"><h4>RAM & Storage</h4>${['8GB|128GB (61)','12GB|256GB (41)','6GB|128GB (39)','4GB|64GB (25)'].map(r=>`<div class="filter-item"><input type="checkbox"><label>${r}</label></div>`).join('')}</div>`;
+  } else { fp.innerHTML=''; }
+  const cp=document.getElementById('categoryProducts');
+  // Try DummyJSON for category live data
+  const catMap={mobiles:'smartphones',laptops:'laptops',beauty:'beauty',menfashion:'mens-shirts',womenfashion:'womens-dresses',menshoes:'mens-shoes',womenshoes:'womens-shoes',grocery:'groceries'};
+  let live=null;
+  if(catMap[cat]) live = await fetchDummyProducts(catMap[cat],12);
+  if(live&&live.length) {
+    cp.innerHTML=live.map(p=>apiToProductCard(p,'8% CB','dummy')).join('');
+  } else {
+    const prods=STATIC_PRODUCTS[cat]||STATIC_PRODUCTS.mobiles;
+    let all=[...prods]; while(all.length<12) all=[...all,...prods];
+    cp.innerHTML=all.slice(0,12).map(renderProductCard).join('');
+  }
+}
+
+// ============================================================
+// ADMIN COMMISSION TABLE
+// ============================================================
+function initAdminCommission() {
+  const tbody=document.getElementById('commissionBody'); if(!tbody) return;
+  const rates=[['Amazon','8%'],['Flipkart','7%'],['AJIO','12%'],['Myntra','6%'],['Nykaa','9%'],['Agoda','5.5%'],['Dell','1.5%'],['PharmEasy','12%']];
+  tbody.innerHTML=rates.map(([name,rate])=>`<tr><td><strong>${name}</strong></td><td>${rate}</td><td><input style="width:80px;border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:12px" placeholder="${rate}"></td><td><button style="background:var(--green);color:#fff;border:none;padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer" onclick="showToast('✅ ${name} rate updated!')">Save</button></td></tr>`).join('');
+}
+
+// ============================================================
+// ADS
+// ============================================================
+function toggleAd(slotId,tagId,el) {
+  el.classList.toggle('on');
+  const on=el.classList.contains('on');
+  const slot=document.getElementById(slotId); if(slot){if(on)slot.classList.add('active');else slot.classList.remove('active');}
+  const tag=document.getElementById('tag-'+tagId); if(tag){tag.textContent=on?'ON':'OFF';tag.classList.toggle('active-tag',on);}
+}
+function saveAd(slotId,contentId,inputId,tagId) {
+  const val=document.getElementById(inputId).value.trim();
+  if(!val){showToast('❌ Ad content dalein');return;}
+  const content=document.getElementById(contentId);
+  if(content) {
+    const div=document.createElement('div');
+    div.style.cssText='padding:16px;text-align:center;font-size:16px;font-weight:700';
+    div.textContent=val;
+    content.innerHTML=''; content.appendChild(div);
+    content.style.cssText='background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:8px';
+  }
+  const slot=document.getElementById(slotId); if(slot)slot.classList.add('active');
+  const tag=document.getElementById(tagId); if(tag){tag.textContent='ON';tag.classList.add('active-tag');}
+  showToast('✅ Ad live ho gaya!');
+}
+
+// ============================================================
+// SEARCH
+// ============================================================
+function handleSearch(e) {
+  if(e.key==='Enter') { const q=document.getElementById('searchInput').value.trim(); if(q) showToast('🔍 Searching: '+q); }
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', ()=>{
+  initHome();
+  checkAdminSession();
+  // Restore API keys in admin inputs
+  const uk=localStorage.getItem('dk_unsplash_key');
+  const uk_el=document.getElementById('unsplash-key');
+  if(uk&&uk_el) { uk_el.value=uk; document.getElementById('api-status-unsplash').textContent='ACTIVE'; }
+});
+</script>
+
+<script>
+if('serviceWorker' in navigator) {
+  const sw=`self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).catch(()=>caches.match(e.request))))`;
+  navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'application/javascript'}))).catch(()=>{});
+}
+</script>
+</body>
+</html>
